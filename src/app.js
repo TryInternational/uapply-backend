@@ -61,6 +61,10 @@ const corsOptions = {
   origin: '*',
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
+  // A page on another origin (the website) can only read the headers named
+  // here. It needs Retry-After to know how long a busy writing scorer asks it
+  // to wait; without this it could not see the number and guessed 30 seconds.
+  exposedHeaders: ['Retry-After'],
   credentials: true,
   preflightContinue: false,
   optionsSuccessStatus: 204,

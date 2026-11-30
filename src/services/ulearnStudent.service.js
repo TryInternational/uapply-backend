@@ -7,6 +7,7 @@ const ApiError = require('../utils/ApiError');
 const config = require('../config/config');
 const firebaseAuthService = require('./firebaseAuth.service');
 const { parsePhone, matchPhone } = require('../utils/ulearnPhone');
+const { optionName, optionPair } = require('../utils/optionValue');
 
 const googleClient = new OAuth2Client(config.google.clientId);
 
@@ -712,13 +713,41 @@ const getStudentAttempts = async (studentId) => {
 /* ─────────────────────────── profile ─────────────────────────── */
 
 /**
+ * The profile fields in the shape the record keeps them.
+ *
+ * The website sends a choice either as its name or as the option it was picked
+ * from, depending on the screen. The record keeps `degree` as an option and
+ * `destination` as a name. Sent the other way round, the save used to fail
+ * ("degree is not valid") and take every other field in the request with it:
+ * a new student's nationality, destination and degree were never kept.
+ *
+ * A field with no name in it is left out, so it does not blank what is there.
+ * @param {Object} updateBody
+ * @returns {Object}
+ */
+const profileFieldsToStore = (updateBody) => {
+  const fields = { ...updateBody };
+  if ('degree' in fields) {
+    const degree = optionPair(fields.degree);
+    if (degree) fields.degree = degree;
+    else delete fields.degree;
+  }
+  if ('destination' in fields && typeof fields.destination !== 'string') {
+    const destination = optionName(fields.destination);
+    if (destination) fields.destination = destination;
+    else delete fields.destination;
+  }
+  return fields;
+};
+
+/**
  * Update the editable profile fields (identity fields are Google-owned).
  * @param {UlearnStudent} student
  * @param {Object} updateBody - pre-picked allowed fields
  * @returns {Promise<UlearnStudent>}
  */
 const updateProfile = async (student, updateBody) => {
-  Object.assign(student, updateBody);
+  Object.assign(student, profileFieldsToStore(updateBody));
   await student.save();
   return student;
 };
@@ -741,4 +770,5 @@ module.exports = {
   getUnifiedTests,
   getProgress,
   updateProfile,
+  profileFieldsToStore,
 };

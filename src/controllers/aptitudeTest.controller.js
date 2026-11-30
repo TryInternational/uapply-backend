@@ -2,8 +2,42 @@ const httpStatus = require('http-status');
 const { DateTime } = require('luxon');
 const ApiError = require('../utils/ApiError');
 const pick = require('../utils/pick');
-const { aptitudeTestService, ulearnStudentService } = require('../services');
+const { aptitudeTestService, ulearnStudentService, testPaperService } = require('../services');
 const catchAsync = require('../utils/catchAsync');
+const config = require('../config/config');
+const AptitudeTest = require('../models/aptitudeTest.model');
+
+/**
+ * POST /v1/aptitude-tests/paper — the questions of one attempt, without their
+ * answers, and the token that says which questions they were.
+ */
+const createPaper = catchAsync(async (req, res) => {
+  res.send(await testPaperService.createAptitudePaper(req.body));
+});
+
+/**
+ * The attempt as it will be stored.
+ *
+ * With a paper token the server marks the answers itself and nothing the
+ * browser says about the score is used. Without one, the request is from a
+ * copy of the website that still marks in the browser: its score is stored as
+ * sent, and only while such copies are still supported.
+ */
+const attemptToStore = async (body) => {
+  // Never taken from the request: these say what the server did.
+  const { paperToken, markedBy, paperId, correct, total, answers, ...sent } = body;
+  if (!paperToken) {
+    if (!config.tests.oldSiteSupport) {
+      throw new ApiError(httpStatus.BAD_REQUEST, 'This page is out of date. Please refresh it and take the test again.');
+    }
+    return { ...sent, markedBy: 'client' };
+  }
+  const marked = await testPaperService.markAptitudePaper(paperToken, answers);
+  if (await AptitudeTest.exists({ paperId: marked.paperId })) {
+    throw new ApiError(httpStatus.CONFLICT, 'This test has already been submitted.');
+  }
+  return { ...sent, ...marked, markedBy: 'server' };
+};
 
 /**
  * Create a new aptitude test result
@@ -18,7 +52,7 @@ const createAptitudeTest = async (req, res, next) => {
     if (req.ulearnStudent) {
       req.body.studentId = req.ulearnStudent.id;
     }
-    const testResult = await aptitudeTestService.createAptitudeTest(req.body);
+    const testResult = await aptitudeTestService.createAptitudeTest(await attemptToStore(req.body));
     if (req.ulearnStudent) {
       // fire-and-forget summary cache update — never blocks or fails the response
       ulearnStudentService.recordAttempt(req.ulearnStudent._id, 'aptitude', testResult);
@@ -28,6 +62,12 @@ const createAptitudeTest = async (req, res, next) => {
       data: testResult,
     });
   } catch (error) {
+    // Two copies of one paper arriving together both pass the check above; the
+    // index on paperId lets one in.
+    if (error && error.code === 11000 && error.keyPattern && error.keyPattern.paperId) {
+      next(new ApiError(httpStatus.CONFLICT, 'This test has already been submitted.'));
+      return;
+    }
     next(error);
   }
 };
@@ -195,6 +235,7 @@ const searchAptitudeTest = catchAsync(async (req, res) => {
   res.status(200).send(results);
 });
 module.exports = {
+  createPaper,
   createAptitudeTest,
   getAptitudeTests,
   getAptitudeTest,

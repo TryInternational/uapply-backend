@@ -53,6 +53,7 @@ module.exports.activitiesService = require('./activities.service');
 module.exports.MajorService = require('./major.service');
 module.exports.ulearnStudentService = require('./ulearnStudent.service');
 module.exports.ieltsWritingEvaluationService = require('./ieltsWritingEvaluation.service');
+module.exports.testPaperService = require('./testPaper.service');
 module.exports.firebaseAuthService = require('./firebaseAuth.service');
 module.exports.accessRequestService = require('./accessRequest.service');
 module.exports.agreementService = require('./agreement.service');

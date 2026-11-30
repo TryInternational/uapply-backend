@@ -1,0 +1,796 @@
+{
+  "audioUrl": "https://storage.googleapis.com/uapply/IELTS-ULEARN.mp3",
+  "reading": [
+    {
+      "id": "reading-remote-work",
+      "title": "Staff Guidelines: Working from Home",
+      "passageHtml": "\n<div class=\"passage-heading\" style=\"font-family:inherit;font-size:20px;font-weight:700;color:#16324f;margin:0 0 14px;line-height:1.4\">Staff Guidelines: Working from Home</div>\n<p>Employees may work remotely for a maximum of three days per week. Requests must be submitted through the online portal at least five working days in advance and are subject to approval by the employee's line manager. Approval is normally confirmed within two working days.</p>\n<p>The company provides each remote worker with a laptop. Employees are themselves responsible for maintaining a stable internet connection of at least 20 Mbps at their home workspace. Technical problems should be directed to the IT helpdesk, which operates from 8 am to 6 pm on weekdays only.</p>\n<p>Information security remains the employee's responsibility outside the office. Confidential files may only be shared through the encrypted company drive, known as SecureVault. The use of public Wi-Fi networks is prohibited unless the connection is made through the company VPN. Any lost or stolen company device must be reported to the security team within 24 hours.</p>\n<p>Core hours are from 10 am to 3 pm. During this period, all staff must be reachable on the messaging system. The previous requirement of a daily check-in call with the team leader has been replaced by a weekly summary email, which should be sent every Friday before the end of the day.</p>\n<p>To help staff set up a suitable workspace, the company offers a one-off allowance of 150 dinars towards office furniture. Claims must be supported by receipts and submitted within two months of purchase. Finally, cameras must be switched on during video calls with clients; for internal calls, camera use is optional.</p>\n",
+      "questionGroups": [
+        {
+          "title": "Question 1-3",
+          "instruction": "Do the following statements agree with the information in the reading passage? Write:",
+          "legend": [
+            "TRUE if the statement agrees with the information",
+            "FALSE if the statement contradicts the information",
+            "NOT GIVEN if there is no information on this"
+          ],
+          "questions": [
+            {
+              "id": "r1",
+              "number": 1,
+              "text": "Employees may work remotely for up to three days each week.",
+              "type": "true-false",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ]
+            },
+            {
+              "id": "r2",
+              "number": 2,
+              "text": "The company pays a monthly contribution towards employees' home internet.",
+              "type": "true-false",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ]
+            },
+            {
+              "id": "r3",
+              "number": 3,
+              "text": "Employees must install antivirus software on their personal devices.",
+              "type": "true-false",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Question 4-6",
+          "instruction": "Choose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "id": "r4",
+              "number": 4,
+              "text": "How far in advance must remote-work requests be submitted?",
+              "type": "multiple-choice",
+              "options": [
+                "A. At least 24 hours",
+                "B. At least two working days",
+                "C. At least five working days",
+                "D. At least two months"
+              ]
+            },
+            {
+              "id": "r5",
+              "number": 5,
+              "text": "What must an employee do if a company device is lost?",
+              "type": "multiple-choice",
+              "options": [
+                "A. Buy a replacement within a week",
+                "B. Report it to the security team within 24 hours",
+                "C. Inform their clients immediately",
+                "D. Mention it in the weekly summary email"
+              ]
+            },
+            {
+              "id": "r6",
+              "number": 6,
+              "text": "According to the guidelines, when is public Wi-Fi acceptable?",
+              "type": "multiple-choice",
+              "options": [
+                "A. It is never acceptable in any situation",
+                "B. Only during core working hours",
+                "C. When connected through the company VPN",
+                "D. Only for internal video calls"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Question 7-9",
+          "instruction": "Complete the sentences below. Choose NO MORE THAN THREE WORDS from the passage for each answer.",
+          "questions": [
+            {
+              "id": "r7",
+              "number": 7,
+              "text": "Confidential files may only be shared through the encrypted company drive, known as __________ .",
+              "type": "fill-blank",
+              "placeholder": "Type your answer here"
+            },
+            {
+              "id": "r8",
+              "number": 8,
+              "text": "During core hours, staff must be reachable on the __________ .",
+              "type": "fill-blank",
+              "placeholder": "Type your answer here"
+            },
+            {
+              "id": "r9",
+              "number": 9,
+              "text": "Furniture claims must be submitted within __________ of purchase.",
+              "type": "fill-blank",
+              "placeholder": "Type your answer here"
+            }
+          ]
+        },
+        {
+          "title": "Question 10",
+          "instruction": "Choose TWO letters, A-E. Which TWO statements about the guidelines are TRUE?",
+          "questions": [
+            {
+              "id": "r10",
+              "number": 10,
+              "text": "Select TWO answers:",
+              "type": "multiple-select",
+              "options": [
+                "A. The furniture allowance is a one-off payment of 150 dinars",
+                "B. Cameras must be switched on for internal calls",
+                "C. The IT helpdesk is available seven days a week",
+                "D. A weekly summary email has replaced the daily check-in call",
+                "E. Core hours run from 8 am to 6 pm"
+              ],
+              "maxSelections": 2
+            }
+          ]
+        }
+      ],
+      "answerKey": {
+        "r1": "TRUE",
+        "r2": "FALSE",
+        "r3": "NOT GIVEN",
+        "r4": "C. At least five working days",
+        "r5": "B. Report it to the security team within 24 hours",
+        "r6": "C. When connected through the company VPN",
+        "r7": "SecureVault",
+        "r8": "messaging system",
+        "r9": "two months",
+        "r10": [
+          "A. The furniture allowance is a one-off payment of 150 dinars",
+          "D. A weekly summary email has replaced the daily check-in call"
+        ]
+      }
+    },
+    {
+      "id": "reading-waggle-dance",
+      "title": "How Honeybees Share Directions",
+      "passageHtml": "\n<div class=\"passage-heading\" style=\"font-family:inherit;font-size:20px;font-weight:700;color:#16324f;margin:0 0 14px;line-height:1.4\">How Honeybees Share Directions</div>\n<p>When a honeybee discovers a rich patch of flowers, she does not keep the news to herself. Back at the hive she performs a repeated figure-of-eight movement known as the waggle dance, a behaviour first explained by the Austrian scientist Karl von Frisch. Through this dance, a single forager can tell her nestmates both the direction and the distance of the food she has found.</p>\n<p>The information is encoded with surprising precision. The dance is performed on the vertical surface of the comb, and the angle of the central \"waggle run\" in relation to straight up mirrors the angle between the sun and the food source outside. Distance is signalled by duration: roughly one second of waggling represents one kilometre of flight. Because the interior of the hive is dark, follower bees cannot watch the dance in any ordinary sense; instead they crowd around the dancer and read her movements through vibrations and air currents detected with their antennae.</p>\n<p>For food that lies very close to the hive — within about 50 metres — bees switch to a simpler pattern called the round dance, which excites nestmates to search nearby but carries no information about direction. Remarkably, a dancing forager also adjusts her angle as time passes, compensating for the sun's movement across the sky using what researchers describe as an internal clock.</p>\n<p>Field experiments suggest the dance has real economic value for the colony. Hives whose bees were allowed to dance located scattered food sources faster than hives in which dancing was experimentally disrupted. Interestingly, this advantage becomes smaller in landscapes where flowers are abundant all year round, since food is then easy to find without precise directions.</p>\n",
+      "questionGroups": [
+        {
+          "title": "Question 1-3",
+          "instruction": "Do the following statements agree with the information in the reading passage? Write:",
+          "legend": [
+            "TRUE if the statement agrees with the information",
+            "FALSE if the statement contradicts the information",
+            "NOT GIVEN if there is no information on this"
+          ],
+          "questions": [
+            {
+              "id": "r1",
+              "number": 1,
+              "text": "The waggle dance was first explained by Karl von Frisch.",
+              "type": "true-false",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ]
+            },
+            {
+              "id": "r2",
+              "number": 2,
+              "text": "Follower bees observe the dance visually inside the hive.",
+              "type": "true-false",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ]
+            },
+            {
+              "id": "r3",
+              "number": 3,
+              "text": "Honeybees dance more frequently in spring than in summer.",
+              "type": "true-false",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Question 4-6",
+          "instruction": "Choose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "id": "r4",
+              "number": 4,
+              "text": "What information does the angle of the waggle run provide?",
+              "type": "multiple-choice",
+              "options": [
+                "A. The age of the dancing bee",
+                "B. The direction of the food in relation to the sun",
+                "C. The quality of the nectar found",
+                "D. The temperature outside the hive"
+              ]
+            },
+            {
+              "id": "r5",
+              "number": 5,
+              "text": "According to the passage, one second of waggling represents approximately",
+              "type": "multiple-choice",
+              "options": [
+                "A. one hundred metres of flight",
+                "B. one kilometre of flight",
+                "C. ten kilometres of flight",
+                "D. one hour of flying time"
+              ]
+            },
+            {
+              "id": "r6",
+              "number": 6,
+              "text": "When do bees use the round dance instead of the waggle dance?",
+              "type": "multiple-choice",
+              "options": [
+                "A. When the food is within about 50 metres of the hive",
+                "B. When the sky is cloudy",
+                "C. When the colony is preparing to swarm",
+                "D. When the food source has dried up"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Question 7-9",
+          "instruction": "Complete the sentences below. Choose NO MORE THAN THREE WORDS from the passage for each answer.",
+          "questions": [
+            {
+              "id": "r7",
+              "number": 7,
+              "text": "The dance is performed on the __________ of the comb.",
+              "type": "fill-blank",
+              "placeholder": "Type your answer here"
+            },
+            {
+              "id": "r8",
+              "number": 8,
+              "text": "Followers read the dancer's movements through vibrations and __________ .",
+              "type": "fill-blank",
+              "placeholder": "Type your answer here"
+            },
+            {
+              "id": "r9",
+              "number": 9,
+              "text": "A forager compensates for the sun's movement using an __________ .",
+              "type": "fill-blank",
+              "placeholder": "Type your answer here"
+            }
+          ]
+        },
+        {
+          "title": "Question 10",
+          "instruction": "Choose TWO letters, A-E. Which TWO statements are TRUE according to the passage?",
+          "questions": [
+            {
+              "id": "r10",
+              "number": 10,
+              "text": "Select TWO answers:",
+              "type": "multiple-select",
+              "options": [
+                "A. The round dance tells other bees which direction to fly",
+                "B. The dance is less valuable where flowers are plentiful all year",
+                "C. Colonies that dance find scattered food faster",
+                "D. The waggle run always points directly at the food source",
+                "E. Von Frisch tracked the bees using radar equipment"
+              ],
+              "maxSelections": 2
+            }
+          ]
+        }
+      ],
+      "answerKey": {
+        "r1": "TRUE",
+        "r2": "FALSE",
+        "r3": "NOT GIVEN",
+        "r4": "B. The direction of the food in relation to the sun",
+        "r5": "B. one kilometre of flight",
+        "r6": "A. When the food is within about 50 metres of the hive",
+        "r7": "vertical surface",
+        "r8": "air currents",
+        "r9": "internal clock",
+        "r10": [
+          "B. The dance is less valuable where flowers are plentiful all year",
+          "C. Colonies that dance find scattered food faster"
+        ]
+      }
+    },
+    {
+      "id": "reading-bike-share",
+      "title": "Arden's Bike-Share Experiment",
+      "passageHtml": "\n<div class=\"passage-heading\" style=\"font-family:inherit;font-size:20px;font-weight:700;color:#16324f;margin:0 0 14px;line-height:1.4\">Arden's Bike-Share Experiment</div>\n<p>When the mid-sized coastal city of Arden launched its public bike-share pilot in 2019, the scheme consisted of just 40 docking stations and 400 bicycles. Growth since then has been rapid: by 2023 the network had expanded to 120 stations and 1,800 bicycles, making it a familiar part of the city's streetscape.</p>\n<p>Usage data reveals a clear pattern. Most journeys last under 20 minutes, and on weekdays around 60 per cent of rides are made by commuters travelling to or from work. The pricing model encourages exactly this kind of short hop: the first 15 minutes of every ride are free, after which an hourly rate applies. When electric bicycles were added to the fleet in 2022, the average trip distance doubled, as riders became willing to cross the city rather than merely connect to the nearest transit stop.</p>\n<p>The scheme's operators face two persistent challenges. The first is vandalism, which removes a small but costly number of bicycles from service each month. The second is what staff call \"clustering\": because the city centre sits at the bottom of a gentle hill, bicycles steadily accumulate there over the course of the day. To counter this, a fleet of rebalancing vans redistributes bicycles to outlying stations overnight.</p>\n<p>One question still divides the city council: whether helmet use should be made compulsory. Supporters point to safety, while opponents note that in one comparable city, ridership fell sharply after a mandatory helmet law was introduced. For now, helmets in Arden remain recommended but voluntary. Looking ahead, the council has approved 30 new suburban stations for construction next year, a move intended to bring the scheme within reach of residential neighbourhoods currently beyond the network's edge.</p>\n",
+      "questionGroups": [
+        {
+          "title": "Question 1-3",
+          "instruction": "Do the following statements agree with the information in the reading passage? Write:",
+          "legend": [
+            "TRUE if the statement agrees with the information",
+            "FALSE if the statement contradicts the information",
+            "NOT GIVEN if there is no information on this"
+          ],
+          "questions": [
+            {
+              "id": "r1",
+              "number": 1,
+              "text": "Arden's pilot scheme began with 400 bicycles.",
+              "type": "true-false",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ]
+            },
+            {
+              "id": "r2",
+              "number": 2,
+              "text": "On weekdays, most rides are made by tourists.",
+              "type": "true-false",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ]
+            },
+            {
+              "id": "r3",
+              "number": 3,
+              "text": "Arden's network is the largest bike-share scheme in the region.",
+              "type": "true-false",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Question 4-6",
+          "instruction": "Choose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "id": "r4",
+              "number": 4,
+              "text": "What changed after electric bicycles joined the fleet in 2022?",
+              "type": "multiple-choice",
+              "options": [
+                "A. The average trip distance doubled",
+                "B. The free period was removed",
+                "C. Vandalism stopped completely",
+                "D. Commuter numbers fell by half"
+              ]
+            },
+            {
+              "id": "r5",
+              "number": 5,
+              "text": "What does the passage mean by \"clustering\"?",
+              "type": "multiple-choice",
+              "options": [
+                "A. Riders travelling together in groups",
+                "B. Bicycles accumulating in the city centre",
+                "C. Stations being built too close together",
+                "D. Commuters riding only at rush hour"
+              ]
+            },
+            {
+              "id": "r6",
+              "number": 6,
+              "text": "How is the uneven distribution of bicycles corrected?",
+              "type": "multiple-choice",
+              "options": [
+                "A. Riders receive discounts for uphill journeys",
+                "B. Extra stations are opened in the centre",
+                "C. Vans redistribute bicycles overnight",
+                "D. Bicycles are locked in the centre during the day"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Question 7-9",
+          "instruction": "Complete the sentences below. Choose NO MORE THAN THREE WORDS from the passage for each answer.",
+          "questions": [
+            {
+              "id": "r7",
+              "number": 7,
+              "text": "Under the pricing model, the first __________ of every ride are free.",
+              "type": "fill-blank",
+              "placeholder": "Type your answer here"
+            },
+            {
+              "id": "r8",
+              "number": 8,
+              "text": "The scheme's two persistent challenges are vandalism and __________ .",
+              "type": "fill-blank",
+              "placeholder": "Type your answer here"
+            },
+            {
+              "id": "r9",
+              "number": 9,
+              "text": "Next year the council will build 30 new __________ stations.",
+              "type": "fill-blank",
+              "placeholder": "Type your answer here"
+            }
+          ]
+        },
+        {
+          "title": "Question 10",
+          "instruction": "Choose TWO letters, A-E. Which TWO statements are TRUE according to the passage?",
+          "questions": [
+            {
+              "id": "r10",
+              "number": 10,
+              "text": "Select TWO answers:",
+              "type": "multiple-select",
+              "options": [
+                "A. By 2023 the network had 1,800 bicycles",
+                "B. Helmet use in Arden is compulsory",
+                "C. Most journeys last under 20 minutes",
+                "D. Electric bicycles were withdrawn after 2022",
+                "E. The pilot began with 120 stations"
+              ],
+              "maxSelections": 2
+            }
+          ]
+        }
+      ],
+      "answerKey": {
+        "r1": "TRUE",
+        "r2": "FALSE",
+        "r3": "NOT GIVEN",
+        "r4": "A. The average trip distance doubled",
+        "r5": "B. Bicycles accumulating in the city centre",
+        "r6": "C. Vans redistribute bicycles overnight",
+        "r7": "15 minutes",
+        "r8": "clustering",
+        "r9": "suburban",
+        "r10": [
+          "A. By 2023 the network had 1,800 bicycles",
+          "C. Most journeys last under 20 minutes"
+        ]
+      }
+    }
+  ],
+  "listening": [
+    {
+      "id": "listening-a",
+      "questions": [
+        {
+          "id": "l1",
+          "question": "Why did Judy choose to study the East End of London?",
+          "options": [
+            "She had read many books about the area.",
+            "She grew up there and wanted to understand how it shaped her.",
+            "She was interested in how roads and districts got their names.",
+            "Her tutor suggested the subject to her."
+          ]
+        },
+        {
+          "id": "l2",
+          "question": "What was the main source of material for Judy's research?",
+          "options": [
+            "Published books about the East End.",
+            "Local newspapers from the period.",
+            "Recorded conversations with elderly local people.",
+            "Official records of everyday life."
+          ]
+        },
+        {
+          "id": "l3",
+          "question": "According to Judy, what was the most difficult part of her project?",
+          "options": [
+            "Finding enough source material.",
+            "Contacting elderly people from the area.",
+            "Writing the first draft.",
+            "Creating a workable filing system."
+          ]
+        },
+        {
+          "id": "l4",
+          "question": "What stage has Judy reached in her dissertation?",
+          "options": [
+            "She is about to begin the basic research.",
+            "She is ready to start writing the final version.",
+            "She is still planning the first draft.",
+            "She has already submitted the final version."
+          ]
+        },
+        {
+          "id": "l5",
+          "question": "What did Judy use the local newspapers for?",
+          "options": [
+            "To check events that her interviewees mentioned.",
+            "To find people to interview.",
+            "To learn how the area got its name.",
+            "To compare different districts of London."
+          ]
+        },
+        {
+          "id": "l6",
+          "question": "What does Judy say she will do next?",
+          "options": [
+            "Begin writing the final version.",
+            "Start the basic research.",
+            "Contact more elderly residents.",
+            "Redesign her filing system."
+          ]
+        },
+        {
+          "id": "l7",
+          "type": "short-answer",
+          "question": "Complete the sentence with ONE WORD: The most difficult part was creating a workable ______ system.",
+          "placeholder": "ONE WORD"
+        }
+      ],
+      "answerKey": {
+        "l1": "She grew up there and wanted to understand how it shaped her.",
+        "l2": "Recorded conversations with elderly local people.",
+        "l3": "Creating a workable filing system.",
+        "l4": "She is ready to start writing the final version.",
+        "l5": "To check events that her interviewees mentioned.",
+        "l6": "Begin writing the final version.",
+        "l7": "filing"
+      }
+    },
+    {
+      "id": "listening-b",
+      "questions": [
+        {
+          "id": "l1",
+          "question": "What is the subject of Judy's dissertation?",
+          "options": [
+            "The history of London place names.",
+            "Everyday life in the East End in the early twentieth century.",
+            "Health care in modern London.",
+            "The growth of London's newspapers."
+          ]
+        },
+        {
+          "id": "l2",
+          "question": "What did Judy use the published books for?",
+          "options": [
+            "To get an idea of what her study should cover.",
+            "To copy their conclusions.",
+            "To find photographs of the area.",
+            "To identify people she could interview."
+          ]
+        },
+        {
+          "id": "l3",
+          "question": "How did Judy collect information from elderly residents?",
+          "options": [
+            "She asked them to write their memories down.",
+            "She sent them postal questionnaires.",
+            "She recorded them as they talked to her.",
+            "She filmed them at their homes."
+          ]
+        },
+        {
+          "id": "l4",
+          "question": "How does Judy describe finding enough source material?",
+          "options": [
+            "It was not difficult at all.",
+            "It was slower than she expected.",
+            "It was the hardest part of the project.",
+            "It was only possible online."
+          ]
+        },
+        {
+          "id": "l5",
+          "question": "How did Judy feel about her filing system when writing the draft?",
+          "options": [
+            "She regretted the time she spent on it.",
+            "She was glad she had created it.",
+            "She found it impossible to use.",
+            "She decided to replace it with a new one."
+          ]
+        },
+        {
+          "id": "l6",
+          "question": "How did Judy capture the elderly residents' memories?",
+          "options": [
+            "She recorded them speaking to her.",
+            "She asked them to write them down.",
+            "She sent them a questionnaire.",
+            "She filmed them at home."
+          ]
+        },
+        {
+          "id": "l7",
+          "type": "short-answer",
+          "question": "Complete the sentence with ONE WORD: Judy studied everyday life in the ______ End of London.",
+          "placeholder": "ONE WORD"
+        }
+      ],
+      "answerKey": {
+        "l1": "Everyday life in the East End in the early twentieth century.",
+        "l2": "To get an idea of what her study should cover.",
+        "l3": "She recorded them as they talked to her.",
+        "l4": "It was not difficult at all.",
+        "l5": "She was glad she had created it.",
+        "l6": "She recorded them speaking to her.",
+        "l7": "East"
+      }
+    },
+    {
+      "id": "listening-c",
+      "questions": [
+        {
+          "id": "l1",
+          "question": "Which parts of the dissertation has Judy already completed?",
+          "options": [
+            "The basic research, the planning and the first draft.",
+            "Only the reading list.",
+            "The final version and the bibliography.",
+            "The introduction alone."
+          ]
+        },
+        {
+          "id": "l2",
+          "question": "Why might the East End seem an obvious subject to choose?",
+          "options": [
+            "It is close to Judy's university.",
+            "A great deal has already been published about it.",
+            "Her tutor is an expert on the area.",
+            "The area has hardly changed over time."
+          ]
+        },
+        {
+          "id": "l3",
+          "question": "Which topics do existing books about the East End cover?",
+          "options": [
+            "Only its famous residents.",
+            "Mainly its sporting history.",
+            "Everything from health to the origins of road names.",
+            "Only its architecture."
+          ]
+        },
+        {
+          "id": "l4",
+          "question": "Who provided the bulk of Judy's material?",
+          "options": [
+            "Elderly people from the area.",
+            "Her university tutor.",
+            "Museum curators.",
+            "Local politicians."
+          ]
+        },
+        {
+          "id": "l5",
+          "question": "Why did Judy consult local newspapers from the time?",
+          "options": [
+            "To look up specific events her interviewees mentioned.",
+            "To study old job advertisements.",
+            "To learn about printing methods.",
+            "To contact retired journalists."
+          ]
+        },
+        {
+          "id": "l6",
+          "question": "Who supplied the greater part of Judy's material?",
+          "options": [
+            "Elderly people from the area.",
+            "Her university tutor.",
+            "Local museum curators.",
+            "Retired journalists."
+          ]
+        },
+        {
+          "id": "l7",
+          "type": "short-answer",
+          "question": "Complete the sentence with ONE WORD: Judy consulted local ______ to check specific events.",
+          "placeholder": "ONE WORD"
+        }
+      ],
+      "answerKey": {
+        "l1": "The basic research, the planning and the first draft.",
+        "l2": "A great deal has already been published about it.",
+        "l3": "Everything from health to the origins of road names.",
+        "l4": "Elderly people from the area.",
+        "l5": "To look up specific events her interviewees mentioned.",
+        "l6": "Elderly people from the area.",
+        "l7": "newspapers"
+      }
+    }
+  ],
+  "task1": [
+    {
+      "id": "t1-cinema",
+      "taskNumber": 1,
+      "title": "Writing Task 1",
+      "instruction": "The table below shows cinema attendance by age group in one country in 2010 and 2020 (millions of visits per year).\n<table style=\"width:100%;max-width:520px;margin:12px auto;border-collapse:collapse;text-align:center;font-size:14px\" border=\"1\" cellpadding=\"6\">\n<tr><th>Age group</th><th>2010</th><th>2020</th></tr>\n<tr><td>18–24</td><td>42</td><td>26</td></tr>\n<tr><td>25–39</td><td>35</td><td>31</td></tr>\n<tr><td>40–54</td><td>21</td><td>27</td></tr>\n<tr><td>55 and over</td><td>9</td><td>18</td></tr>\n</table>\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+      "wordLimit": 150,
+      "timeLimit": 3
+    },
+    {
+      "id": "t1-recycling",
+      "taskNumber": 1,
+      "title": "Writing Task 1",
+      "instruction": "The table below shows the percentage of household waste recycled in three towns in 2005 and 2015.\n<table style=\"width:100%;max-width:520px;margin:12px auto;border-collapse:collapse;text-align:center;font-size:14px\" border=\"1\" cellpadding=\"6\">\n<tr><th>Town</th><th>2005</th><th>2015</th></tr>\n<tr><td>Northfield</td><td>18%</td><td>47%</td></tr>\n<tr><td>Seaview</td><td>25%</td><td>33%</td></tr>\n<tr><td>Millbrook</td><td>31%</td><td>29%</td></tr>\n</table>\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+      "wordLimit": 150,
+      "timeLimit": 3
+    },
+    {
+      "id": "t1-commuting",
+      "taskNumber": 1,
+      "title": "Writing Task 1",
+      "instruction": "The table below shows the average time (in minutes) of a one-way commute in one city, by mode of transport, in 2000 and 2020.\n<table style=\"width:100%;max-width:520px;margin:12px auto;border-collapse:collapse;text-align:center;font-size:14px\" border=\"1\" cellpadding=\"6\">\n<tr><th>Mode of transport</th><th>2000</th><th>2020</th></tr>\n<tr><td>Car</td><td>28</td><td>44</td></tr>\n<tr><td>Bus</td><td>39</td><td>41</td></tr>\n<tr><td>Train</td><td>33</td><td>30</td></tr>\n<tr><td>Bicycle</td><td>25</td><td>24</td></tr>\n</table>\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+      "wordLimit": 150,
+      "timeLimit": 3
+    },
+    {
+      "id": "t1-enrolment",
+      "taskNumber": 1,
+      "title": "Writing Task 1",
+      "instruction": "The table below shows the number of international students enrolled at one university, by faculty, in 2015 and 2023.\n<table style=\"width:100%;max-width:520px;margin:12px auto;border-collapse:collapse;text-align:center;font-size:14px\" border=\"1\" cellpadding=\"6\">\n<tr><th>Faculty</th><th>2015</th><th>2023</th></tr>\n<tr><td>Business</td><td>1,200</td><td>2,900</td></tr>\n<tr><td>Engineering</td><td>950</td><td>1,700</td></tr>\n<tr><td>Arts and Humanities</td><td>600</td><td>550</td></tr>\n<tr><td>Science</td><td>450</td><td>900</td></tr>\n</table>\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+      "wordLimit": 150,
+      "timeLimit": 3
+    }
+  ],
+  "task2": [
+    {
+      "id": "t2-tuition",
+      "taskNumber": 2,
+      "title": "Writing Task 2",
+      "instruction": "Some people believe that university students should pay the full cost of their own studies, while others believe that higher education should be free for everyone.\n<br />Discuss both these views and give your own opinion.\n<br />Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.",
+      "wordLimit": 250,
+      "timeLimit": 5
+    },
+    {
+      "id": "t2-international-news",
+      "taskNumber": 2,
+      "title": "Writing Task 2",
+      "instruction": "Some people think that secondary school students should study international news as one of their school subjects.\n<br />To what extent do you agree or disagree?\n<br />Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.",
+      "wordLimit": 250,
+      "timeLimit": 5
+    },
+    {
+      "id": "t2-congestion",
+      "taskNumber": 2,
+      "title": "Writing Task 2",
+      "instruction": "In many cities, traffic congestion continues to get worse despite investment in public transport.\n<br />What problems does traffic congestion cause, and what measures could governments take to reduce it?\n<br />Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.",
+      "wordLimit": 250,
+      "timeLimit": 5
+    },
+    {
+      "id": "t2-remote-work",
+      "taskNumber": 2,
+      "title": "Writing Task 2",
+      "instruction": "In many countries, employees now work from home for part of the week rather than travelling to a workplace every day.\n<br />Do the advantages of this development outweigh the disadvantages?\n<br />Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.",
+      "wordLimit": 250,
+      "timeLimit": 5
+    },
+    {
+      "id": "t2-study-abroad",
+      "taskNumber": 2,
+      "title": "Writing Task 2",
+      "instruction": "Every year, large numbers of young adults leave their home countries to study abroad.\n<br />Why do they choose to do this? Do the benefits of this trend outweigh the drawbacks for their home countries?\n<br />Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.",
+      "wordLimit": 250,
+      "timeLimit": 5
+    },
+    {
+      "id": "t2-libraries",
+      "taskNumber": 2,
+      "title": "Writing Task 2",
+      "instruction": "Some people believe that governments should continue to fund public libraries, while others think the money would be better spent on providing free digital resources.\n<br />Discuss both these views and give your own opinion.\n<br />Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.",
+      "wordLimit": 250,
+      "timeLimit": 5
+    }
+  ]
+}

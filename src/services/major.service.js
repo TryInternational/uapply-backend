@@ -67,6 +67,9 @@ const deleteMajorById = async (majorId) => {
   return major;
 };
 
+// typed text is matched literally — "+965…" or "(" used to throw and fail the search
+const literal = (v) => String(v).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 /**
  * Search majors by text
  * @param {string} text
@@ -75,14 +78,18 @@ const deleteMajorById = async (majorId) => {
  */
 const searchMajors = async (text, options) => {
   // eslint-disable-next-line security/detect-non-literal-regexp
-  const regex = new RegExp(text, 'i');
-  const majors = await Major.paginate(
-    {
-      qualified: options.qualified,
-      $or: [{ name: regex }, { phoneNo: regex }, { email: regex }, { countryCode: regex }, { fullname: regex }],
-    },
-    options
-  );
+  const regex = new RegExp(literal(text), 'i');
+  const filter = {
+    $or: [{ name: regex }, { phoneNo: regex }, { email: regex }, { countryCode: regex }, { fullname: regex }],
+  };
+  // Qualified or not is only asked about when the caller says which. It used
+  // to be put in the filter always; left unsaid it went in as "no value", which
+  // matches no record that was ever saved through the site, so a search with
+  // no qualified= found nothing at all.
+  if (options.qualified !== undefined && options.qualified !== null && options.qualified !== '') {
+    filter.qualified = String(options.qualified) === 'true';
+  }
+  const majors = await Major.paginate(filter, options);
   return majors;
 };
 

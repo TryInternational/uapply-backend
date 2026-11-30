@@ -52,10 +52,27 @@ const aptitudeTestSchema = new mongoose.Schema(
       required: true,
     },
     timeTaken: {
-      type: Number, // in minutes
+      // In SECONDS. This said "in minutes", and two screens believed it; the
+      // quiz has sent seconds since it was written.
+      type: Number,
       required: true,
       min: 0,
     },
+    // Who worked the score out. 'server': the server gave the questions out
+    // without answers and marked what came back (testPaper.service). 'client':
+    // an older copy of the website marked it in the browser and sent the score.
+    markedBy: {
+      type: String,
+      enum: ['server', 'client'],
+    },
+    // Server-marked attempts only: how many were right, of how many, and the
+    // option chosen for each question ({ questionId: option key }).
+    correct: { type: Number, min: 0 },
+    total: { type: Number, min: 0 },
+    answers: { type: Object },
+    // The paper this attempt answers. One attempt per paper: a paper handed in
+    // twice is refused, or the key could be found by trying.
+    paperId: { type: String },
     status: {
       type: String,
       enum: ['New', 'Sent Whatsapp'],
@@ -76,6 +93,8 @@ const aptitudeTestSchema = new mongoose.Schema(
 );
 
 // Add plugins
+aptitudeTestSchema.index({ paperId: 1 }, { unique: true, partialFilterExpression: { paperId: { $type: 'string' } } });
+
 aptitudeTestSchema.plugin(toJSON);
 aptitudeTestSchema.plugin(paginate);
 

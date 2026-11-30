@@ -46,13 +46,15 @@ const updateAptitudeTest = async (id, updateData) => {
 const deleteAptitudeTest = async (id) => {
   return AptitudeTest.findByIdAndDelete(id);
 };
+// typed text is matched literally — "+965…" or "(" used to throw and fail the search
+const literal = (v) => String(v).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 const searchAptitudeTest = async (text, options) => {
   // eslint-disable-next-line security/detect-non-literal-regexp
-  const regex = new RegExp(text, 'i');
-  const leads = await AptitudeTest.paginate(
-    { $and: [{ qualified: options.qualified, $or: [{ name: regex }, { number: regex }, { email: regex }] }] },
-    options
-  );
+  const regex = new RegExp(literal(text), 'i');
+  // A result has a name and a number. It has no email and no "qualified", which
+  // this used to ask about as well; Mongoose dropped both from the question.
+  const leads = await AptitudeTest.paginate({ $or: [{ name: regex }, { number: regex }] }, options);
   return leads;
 };
 module.exports = {

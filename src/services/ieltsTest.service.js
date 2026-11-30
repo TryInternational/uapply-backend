@@ -3,6 +3,16 @@ const { DateTime } = require('luxon');
 const { IeltsTest } = require('../models');
 const ApiError = require('../utils/ApiError');
 const { convertASTToUTC } = require('../utils/Common');
+const { optionName } = require('../utils/optionValue');
+
+/**
+ * A phone as the record holds it: the model strips "+" and spaces when an
+ * attempt is saved, so "+965 5500 1122" is kept as "96555001122". Looking one
+ * up with the "+" still on found nothing.
+ * @param {string} phone
+ * @returns {string}
+ */
+const storedPhone = (phone) => String(phone || '').replace(/[+\s]/g, '');
 
 /**
  * Check if user is eligible to take the test
@@ -10,8 +20,39 @@ const { convertASTToUTC } = require('../utils/Common');
  * @returns {Promise<Object>}
  */
 const checkUserEligibility = async (phone) => {
-  console.log('phone', phone);
-  return await IeltsTest.canUserTakeTest(phone);
+  return IeltsTest.canUserTakeTest(phone);
+};
+
+/**
+ * The time an attempt took, in the shape the record keeps: { total (seconds),
+ * formatted, sections }.
+ *
+ * The site sent this as text ("14m 32s") until it was changed to send the
+ * object. Mongoose drops a text value given for a field that holds an object,
+ * and says nothing, so no attempt had its time stored. Text is kept here as the
+ * `formatted` it is, which also covers a copy of the site that has not been
+ * updated yet.
+ *
+ * The seconds, when they were not sent, are the gap between start and end.
+ * @param {Object} body - what was sent: timeTaken, startTime, endTime
+ * @returns {Object|undefined}
+ */
+const timeTakenToStore = (body) => {
+  const sent = body.timeTaken;
+  let timeTaken;
+  if (typeof sent === 'string') timeTaken = sent.trim() ? { formatted: sent.trim() } : undefined;
+  else if (sent && typeof sent === 'object') timeTaken = { ...sent };
+  if (!timeTaken) return undefined;
+
+  if (typeof timeTaken.total !== 'number' || !Number.isFinite(timeTaken.total)) {
+    delete timeTaken.total;
+    const start = new Date(body.startTime).getTime();
+    const end = new Date(body.endTime).getTime();
+    if (body.startTime && body.endTime && Number.isFinite(start) && Number.isFinite(end) && end >= start) {
+      timeTaken.total = Math.round((end - start) / 1000);
+    }
+  }
+  return timeTaken;
 };
 
 /**
@@ -56,8 +97,22 @@ const createIELTSTest = async (ieltsTestBody) => {
     }
   }
 
+  ieltsTestBody.timeTaken = timeTakenToStore(ieltsTestBody);
+
+  // The record keeps these two as names. A copy of the site that sends the
+  // option a student picked ({ en_name: 'UK', … }) used to be refused here
+  // ("destination is not valid"), after the whole test had been taken.
+  ['destination', 'nationality'].forEach((field) => {
+    if (ieltsTestBody[field] && typeof ieltsTestBody[field] === 'object') {
+      ieltsTestBody[field] = optionName(ieltsTestBody[field]);
+    }
+  });
+
   // Set completion time if test is completed
-  if (ieltsTestBody.status === 'Completed' && !ieltsTestBody.completedAt) {
+  // A saved attempt is a finished one unless it says otherwise (testStatus,
+  // which defaults to Completed). This used to ask `status`, which is the
+  // office's follow-up state (New, Sent Whatsapp, …) and is never "Completed".
+  if ((ieltsTestBody.testStatus || 'Completed') === 'Completed' && !ieltsTestBody.completedAt) {
     ieltsTestBody.completedAt = new Date();
     ieltsTestBody.endTime = new Date();
   }
@@ -113,7 +168,7 @@ const getIELTSTestById = async (id) => {
  * @returns {Promise<IELTSTest>}
  */
 const getIELTSTestByPhone = async (phone) => {
-  return IeltsTest.findOne({ phone }).sort({ createdAt: -1 });
+  return IeltsTest.findOne({ phone: storedPhone(phone) }).sort({ createdAt: -1 });
 };
 
 /**
@@ -129,7 +184,7 @@ const updateIELTSTestById = async (testId, updateBody) => {
   }
 
   // If updating to completed status, calculate overall score if not present
-  if (updateBody.status === 'Completed' && !updateBody.completedAt) {
+  if (updateBody.testStatus === 'Completed' && !updateBody.completedAt) {
     updateBody.completedAt = new Date();
     updateBody.endTime = new Date();
 
@@ -182,7 +237,7 @@ const deleteIELTSTestById = async (testId) => {
  * @returns {Promise<Array>}
  */
 const getUserTestHistory = async (phone) => {
-  return IeltsTest.find({ phone })
+  return IeltsTest.find({ phone: storedPhone(phone) })
     .sort({ createdAt: -1 })
     .select('attemptNumber scores.overall.bandScore scores.overall.level status createdAt timeTaken.formatted');
 };
@@ -193,7 +248,7 @@ const getUserTestHistory = async (phone) => {
  * @returns {Promise<Object>}
  */
 const getUserTestStats = async (phone) => {
-  const tests = await IeltsTest.find({ phone, status: 'Completed' });
+  const tests = await IeltsTest.find({ phone: storedPhone(phone), testStatus: 'Completed' }).sort({ createdAt: 1 });
 
   if (tests.length === 0) {
     return {
@@ -206,59 +261,61 @@ const getUserTestStats = async (phone) => {
     };
   }
 
-  const totalTests = tests.length;
-  const attemptsLeft = null; // unlimited
-  const scores = tests.map((test) => test.scores.overall.bandScore);
-  const averageScore = scores.reduce((a, b) => a + b, 0) / scores.length;
-  const bestScore = Math.max(...scores);
-  const worstScore = Math.min(...scores);
+  // A band that was never given is left out of an average, not counted as 0:
+  // writing is unscored when the scorer was unavailable, and an attempt saved
+  // without all three sections has no overall band.
+  const bandOf = (test, section) => {
+    const band = test.scores && test.scores[section] && test.scores[section].bandScore;
+    return typeof band === 'number' ? band : null;
+  };
+  const bands = (section) => tests.map((test) => bandOf(test, section)).filter((band) => band !== null);
+  const average = (values) => (values.length ? values.reduce((a, b) => a + b, 0) / values.length : 0);
+  const oneDecimal = (value) => Math.round(value * 10) / 10;
 
-  // Calculate section averages
-  const readingScores = tests.map((test) => test.scores.reading.bandScore).filter((score) => score != null);
-  const writingScores = tests.map((test) => test.scores.writing.bandScore).filter((score) => score != null);
-  const listeningScores = tests.map((test) => test.scores.listening.bandScore).filter((score) => score != null);
-
-  const readingAvg = readingScores.length > 0 ? readingScores.reduce((a, b) => a + b, 0) / readingScores.length : 0;
-  const writingAvg = writingScores.length > 0 ? writingScores.reduce((a, b) => a + b, 0) / writingScores.length : 0;
-  const listeningAvg = listeningScores.length > 0 ? listeningScores.reduce((a, b) => a + b, 0) / listeningScores.length : 0;
-
-  // Calculate progress over time
-  const progress = tests
-    .sort((a, b) => a.createdAt - b.createdAt)
-    .map((test, index) => ({
-      attemptNumber: index + 1,
-      bandScore: test.scores.overall.bandScore,
-      date: test.createdAt,
-      timeTaken: test.timeTaken && test.timeTaken.formatted ? test.timeTaken.formatted : 'N/A',
-      reading: test.scores.reading.bandScore,
-      writing: test.scores.writing.bandScore,
-      listening: test.scores.listening.bandScore,
-    }));
-
-  // Get most recent test
-  const lastTest = tests.sort((a, b) => b.createdAt - a.createdAt)[0];
+  const overall = bands('overall');
+  const lastTest = tests[tests.length - 1];
 
   return {
-    totalTests,
-    attemptsLeft,
-    attemptsUsed: totalTests,
-    averageScore: Math.round(averageScore * 10) / 10,
-    bestScore,
-    worstScore,
+    totalTests: tests.length,
+    attemptsLeft: null, // unlimited
+    attemptsUsed: tests.length,
+    averageScore: oneDecimal(average(overall)),
+    bestScore: overall.length ? Math.max(...overall) : 0,
+    worstScore: overall.length ? Math.min(...overall) : 0,
     sectionAverages: {
-      reading: Math.round(readingAvg * 10) / 10,
-      writing: Math.round(writingAvg * 10) / 10,
-      listening: Math.round(listeningAvg * 10) / 10,
+      reading: oneDecimal(average(bands('reading'))),
+      writing: oneDecimal(average(bands('writing'))),
+      listening: oneDecimal(average(bands('listening'))),
     },
-    progress,
+    // oldest first
+    progress: tests.map((test, index) => ({
+      attemptNumber: index + 1,
+      bandScore: bandOf(test, 'overall'),
+      date: test.createdAt,
+      timeTaken: test.timeTaken && test.timeTaken.formatted ? test.timeTaken.formatted : 'N/A',
+      reading: bandOf(test, 'reading'),
+      writing: bandOf(test, 'writing'),
+      listening: bandOf(test, 'listening'),
+    })),
     lastTestDate: lastTest.createdAt,
-    lastTestScore: lastTest.scores.overall.bandScore,
+    lastTestScore: bandOf(lastTest, 'overall'),
     isMaxAttemptsReached: false,
   };
 };
 
 /**
- * Send WhatsApp results
+ * Send a student their results over WhatsApp.
+ *
+ * NOT SET UP. Nothing here has ever sent a message: the old body wrote the
+ * text to the server log and marked the attempt "Sent". It could not be
+ * reached, because it first refused every attempt for not having the status
+ * "Completed" (a value that field never holds). With that check put right it
+ * would have started marking attempts as sent when nothing was, so it now says
+ * plainly that sending is not connected, and changes nothing.
+ *
+ * To build it: send through the WhatsApp service this API already has, and
+ * only then set whatsappStatus / whatsappSentAt.
+ *
  * @param {ObjectId} testId
  * @returns {Promise<IELTSTest>}
  */
@@ -268,43 +325,11 @@ const sendWhatsAppResults = async (testId) => {
     throw new ApiError(httpStatus.NOT_FOUND, 'IELTS test not found');
   }
 
-  if (ieltsTest.status !== 'Completed') {
+  if (ieltsTest.testStatus !== 'Completed') {
     throw new ApiError(httpStatus.BAD_REQUEST, 'Cannot send results for incomplete test');
   }
 
-  const message = `Your IELTS Test Results (Attempt ${ieltsTest.attemptNumber}):
-
-Overall Band Score: ${ieltsTest.scores.overall.bandScore}
-Level: ${ieltsTest.scores.overall.level}
-
-Section Scores:
-- Reading: ${ieltsTest.scores.reading.bandScore}
-- Writing: ${ieltsTest.scores.writing.bandScore}
-- Listening: ${ieltsTest.scores.listening.bandScore}
-
-Time Taken: ${ieltsTest.timeTaken && ieltsTest.timeTaken.formatted ? ieltsTest.timeTaken.formatted : 'N/A'}
-
-
-${
-  ieltsTest.meetsTarget
-    ? '🎉 Congratulations! You have met your target score!'
-    : 'Keep practicing to reach your target score!'
-}
-
-View detailed analysis: [Your Website URL]`;
-
-  // TODO: Integrate with WhatsApp API
-  // Example:
-  // await whatsAppService.sendMessage(ieltsTest.phone, message);
-
-  // For now, simulate sending
-  console.log(`WhatsApp message to ${ieltsTest.phone}:`, message);
-
-  ieltsTest.whatsappStatus = 'Sent';
-  ieltsTest.whatsappSentAt = new Date();
-  await ieltsTest.save();
-
-  return ieltsTest;
+  throw new ApiError(httpStatus.NOT_IMPLEMENTED, 'Sending IELTS results over WhatsApp is not set up');
 };
 
 /**
@@ -314,12 +339,19 @@ View detailed analysis: [Your Website URL]`;
  * @returns {Promise<QueryResult>}
  */
 const searchIELTSTests = async (text, options) => {
-  const regex = new RegExp(text, 'i');
+  // typed text is matched literally — "+965…" or "(" used to throw and fail the search
+  const literal = (v) => String(v).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // eslint-disable-next-line security/detect-non-literal-regexp
+  const regex = new RegExp(literal(text), 'i');
+  // A phone is stored without "+" or spaces (the model strips them on save), so
+  // "+965 5500 1122" is looked for as it is stored.
+  // eslint-disable-next-line security/detect-non-literal-regexp
+  const phoneRegex = new RegExp(literal(String(text).replace(/[+\s]/g, '')) || literal(text), 'i');
   return IeltsTest.paginate(
     {
       $or: [
         { name: regex },
-        { phone: regex },
+        { phone: phoneRegex },
         { email: regex },
         { destination: regex },
         { nationality: regex },
@@ -384,15 +416,15 @@ const getTestStatistics = async (filters = {}) => {
     topScores,
   ] = await Promise.all([
     IeltsTest.countDocuments(matchQuery),
-    IeltsTest.countDocuments({ ...matchQuery, status: 'Completed' }),
-    IeltsTest.countDocuments({ ...matchQuery, status: 'Max Attempts Reached' }),
-    IeltsTest.countDocuments({ ...matchQuery, status: 'In Progress' }),
+    IeltsTest.countDocuments({ ...matchQuery, testStatus: 'Completed' }),
+    IeltsTest.countDocuments({ ...matchQuery, testStatus: 'Max Attempts Reached' }),
+    IeltsTest.countDocuments({ ...matchQuery, testStatus: 'In Progress' }),
     IeltsTest.aggregate([
-      { $match: { ...matchQuery, status: 'Completed' } },
+      { $match: { ...matchQuery, testStatus: 'Completed' } },
       { $group: { _id: null, avgScore: { $avg: '$scores.overall.bandScore' } } },
     ]),
     IeltsTest.aggregate([
-      { $match: { ...matchQuery, status: 'Completed' } },
+      { $match: { ...matchQuery, testStatus: 'Completed' } },
       {
         $bucket: {
           groupBy: '$scores.overall.bandScore',
@@ -406,7 +438,7 @@ const getTestStatistics = async (filters = {}) => {
       },
     ]),
     IeltsTest.aggregate([
-      { $match: { ...matchQuery, status: 'Completed' } },
+      { $match: { ...matchQuery, testStatus: 'Completed' } },
       {
         $group: {
           _id: '$attemptNumber',
@@ -416,7 +448,7 @@ const getTestStatistics = async (filters = {}) => {
       { $sort: { _id: 1 } },
     ]),
     IeltsTest.aggregate([
-      { $match: { ...matchQuery, status: 'Completed', nationality: { $exists: true, $ne: null } } },
+      { $match: { ...matchQuery, testStatus: 'Completed', nationality: { $exists: true, $ne: null } } },
       {
         $group: {
           _id: '$nationality',
@@ -428,7 +460,7 @@ const getTestStatistics = async (filters = {}) => {
       { $sort: { count: -1 } },
       { $limit: 5 },
     ]),
-    IeltsTest.find({ ...matchQuery, status: 'Completed' })
+    IeltsTest.find({ ...matchQuery, testStatus: 'Completed' })
       .sort({ 'scores.overall.bandScore': -1 })
       .limit(10)
       .select('name phone scores.overall.bandScore scores.overall.level attemptNumber createdAt'),
@@ -442,7 +474,7 @@ const getTestStatistics = async (filters = {}) => {
     {
       $match: {
         ...matchQuery,
-        status: 'Completed',
+        testStatus: 'Completed',
         createdAt: { $gte: thirtyDaysAgo },
       },
     },
@@ -480,6 +512,11 @@ const getTestStatistics = async (filters = {}) => {
  */
 const getIELTSDashboardData = async (query = {}) => {
   const { startDate, endDate } = query;
+  // The four counts were given `startDate` / `endDate` as if they were fields
+  // of an attempt. They are not, so Mongoose dropped them and every count was
+  // of all time, whatever range was asked for.
+  const inRange = startDate && endDate ? { createdAt: { $gte: new Date(startDate), $lte: new Date(endDate) } } : {};
+  const firstAttempts = await countIELTSTests({ ...inRange, testStatus: 'Completed', attemptNumber: 1 });
 
   const [
     totalTests,
@@ -492,15 +529,15 @@ const getIELTSDashboardData = async (query = {}) => {
     scoreDistribution,
     whatsAppStats,
   ] = await Promise.all([
-    countIELTSTests({ startDate, endDate }),
-    countIELTSTests({ startDate, endDate, status: 'Completed' }),
-    countIELTSTests({ startDate, endDate, status: 'In Progress' }),
-    countIELTSTests({ startDate, endDate, status: 'Max Attempts Reached' }),
+    countIELTSTests(inRange),
+    countIELTSTests({ ...inRange, testStatus: 'Completed' }),
+    countIELTSTests({ ...inRange, testStatus: 'In Progress' }),
+    countIELTSTests({ ...inRange, testStatus: 'Max Attempts Reached' }),
     getTestStatistics({ startDate, endDate }),
     IeltsTest.aggregate([
       {
         $match: {
-          status: 'Completed',
+          testStatus: 'Completed',
           ...(startDate && endDate
             ? {
                 createdAt: {
@@ -524,7 +561,7 @@ const getIELTSDashboardData = async (query = {}) => {
     IeltsTest.aggregate([
       {
         $match: {
-          status: 'Completed',
+          testStatus: 'Completed',
           createdAt: {
             $gte: new Date(new Date().setDate(new Date().getDate() - 30)),
             $lte: new Date(),
@@ -544,7 +581,7 @@ const getIELTSDashboardData = async (query = {}) => {
     IeltsTest.aggregate([
       {
         $match: {
-          status: 'Completed',
+          testStatus: 'Completed',
           ...(startDate && endDate
             ? {
                 createdAt: {
@@ -612,13 +649,16 @@ const getIELTSDashboardData = async (query = {}) => {
     topCountries: topCountries || [],
     dailyTrend: dailyTrend || [],
     attempts: {
-      firstAttempt: completedTests > 0 ? Math.round((completedTests / totalTests) * 100) : 0,
+      // of the finished attempts, the share that were somebody's first
+      // (this used to repeat the completion rate above)
+      firstAttempt: completedTests > 0 ? Math.round((firstAttempts / completedTests) * 100) : 0,
       averageAttempts: averageScore.attemptsDistribution || [],
     },
   };
 };
 
 module.exports = {
+  timeTakenToStore,
   checkUserEligibility,
   createIELTSTest,
   queryIELTSTests,

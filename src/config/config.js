@@ -48,6 +48,25 @@ const envVarsSchema = Joi.object()
     OPENAI_API_KEY: Joi.string().description('API key for OpenAI'),
     ANTHROPIC_API_KEY: Joi.string().description('API key for Anthropic (preferred for IELTS writing scoring)'),
     IELTS_SCORING_MODEL: Joi.string().description('optional model override for IELTS writing scoring'),
+    TEST_OLD_SITE_SUPPORT: Joi.boolean()
+      .default(true)
+      .description(
+        'Tests & Tools: keep serving copies of the website that mark tests in the browser. While true, the public question routes still send the answers and a score sent by the browser is still stored. Set to false once the website that takes papers from the server is the only one live: the answers are then never sent and only server-marked attempts are saved.'
+      ),
+    IELTS_SCORING_MAX_PER_NETWORK: Joi.number()
+      .integer()
+      .min(1)
+      .default(30)
+      .description(
+        'IELTS writing scorer: evaluations allowed from one network (IP) in 10 minutes. The scorer is public and every call is paid for. One student needs one call per attempt; the ceiling is this high because a classroom shares one address.'
+      ),
+    IELTS_SCORING_MAX_PER_HOUR: Joi.number()
+      .integer()
+      .min(1)
+      .default(600)
+      .description(
+        'IELTS writing scorer: evaluations allowed from everybody together in one hour. The spending ceiling when the calls come from many addresses.'
+      ),
     IELTS_REGISTRATION_GOOGLE_SHEET_ID: Joi.string().description('IELTS registration google sheet id'),
     MAJOR_GOOGLE_SHEET_ID: Joi.string().description('Major test google sheet id'),
     GOOGLE_CLIENT_ID: Joi.string().description('Google OAuth client id for ulearn student sign-in'),
@@ -166,8 +185,13 @@ module.exports = {
   anthropic: {
     apiKey: envVars.ANTHROPIC_API_KEY,
   },
+  tests: {
+    oldSiteSupport: envVars.TEST_OLD_SITE_SUPPORT,
+  },
   ieltsScoring: {
     model: envVars.IELTS_SCORING_MODEL,
+    maxPerNetwork: envVars.IELTS_SCORING_MAX_PER_NETWORK,
+    maxPerHour: envVars.IELTS_SCORING_MAX_PER_HOUR,
   },
   mongoose: {
     url: envVars.MONGODB_URL + (envVars.NODE_ENV === 'test' ? '-test' : ''),

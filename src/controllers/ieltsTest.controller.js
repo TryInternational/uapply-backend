@@ -3,255 +3,14 @@ const { default: axios } = require('axios');
 const pick = require('../utils/pick');
 const ApiError = require('../utils/ApiError');
 const catchAsync = require('../utils/catchAsync');
-const { ieltsTestService, openAIService, ulearnStudentService, ieltsWritingEvaluationService } = require('../services');
+const {
+  ieltsTestService,
+  ulearnStudentService,
+  ieltsWritingEvaluationService,
+  testPaperService,
+} = require('../services');
+const { IeltsTest } = require('../models');
 const config = require('../config/config');
-
-/**
- * Evaluate writing tasks using AI — LEGACY internal helper (OpenAI-only),
- * still used by createIELTSTest's server-side fallback evaluation. The
- * public /evaluate-writing endpoint is the provider-agnostic
- * evaluateWriting below.
- */
-const legacyEvaluateWriting = catchAsync(async (req, res) => {
-  const { task1, task2, task1Type = 'academic', task2Type = 'essay' } = req.body;
-
-  if (!task1 || !task2) {
-    throw new ApiError(httpStatus.BAD_REQUEST, 'Both Task 1 and Task 2 are required');
-  }
-
-  console.log('📝 Evaluating writing with AI...');
-  console.log('Task 1 length:', task1.length, 'characters');
-  console.log('Task 2 length:', task2.length, 'characters');
-
-  try {
-    // Evaluate Task 1 (Academic/General Training)
-    const task1Prompt = `You are an expert IELTS examiner with years of experience evaluating writing tasks. 
-Evaluate this Writing Task 1 response based on official IELTS criteria:
-
-Task: The maps below show the development of a village between 2000 and 2020. 
-Summarise the information by selecting and reporting the main features and make comparisons where relevant.
-
-Student's Response:
-"${task1}"
-
-Evaluate based on these 4 criteria (band scores 0-9):
-1. Task Achievement (TA): How well does the response address the task? Does it provide an overview? Are key features identified and reported?
-2. Coherence and Cohesion (CC): How well are ideas organized? Is there clear progression? Are linking words used effectively?
-3. Lexical Resource (LR): Range and accuracy of vocabulary. Are words used precisely? Is there evidence of sophistication?
-4. Grammatical Range and Accuracy (GRA): Range and accuracy of grammar. Are complex structures used? Are there errors?
-
-Provide:
-- Band score for each criterion (0-9)
-- Detailed, constructive feedback (2-3 sentences per criterion)
-- Specific suggestions for improvement (3-5 points)
-
-Return a JSON object with this exact structure:
-{
-  "criteria": {
-    "taskAchievement": { "band": 6.5, "feedback": "Detailed feedback about task achievement" },
-    "coherenceCohesion": { "band": 6.5, "feedback": "Detailed feedback about coherence and cohesion" },
-    "lexicalResource": { "band": 6.5, "feedback": "Detailed feedback about vocabulary use" },
-    "grammaticalRange": { "band": 6.5, "feedback": "Detailed feedback about grammar" }
-  },
-  "overallBand": 6.5,
-  "summary": "2-3 sentences summarizing overall performance with key strengths and areas for improvement",
-  "improvements": ["Specific improvement suggestion 1", "Specific improvement suggestion 2", "Specific improvement suggestion 3", "Specific improvement suggestion 4", "Specific improvement suggestion 5"]
-}`;
-
-    // Evaluate Task 2 (Essay)
-    const task2Prompt = `You are an expert IELTS examiner with years of experience evaluating writing tasks.
-Evaluate this Writing Task 2 response based on official IELTS criteria:
-
-Task: Some people believe that technology has made our lives more complex. 
-Others think it has made life easier. Discuss both views and give your own opinion.
-
-Student's Response:
-"${task2}"
-
-Evaluate based on these 4 criteria (band scores 0-9):
-1. Task Response (TR): How well does the response address all parts of the task? Is the position clear? Are ideas developed?
-2. Coherence and Cohesion (CC): How well are ideas organized? Is there clear progression? Are paragraphs well-structured?
-3. Lexical Resource (LR): Range and accuracy of vocabulary. Is there flexibility and precision in word choice?
-4. Grammatical Range and Accuracy (GRA): Range and accuracy of grammar. Are complex structures used effectively?
-
-Provide:
-- Band score for each criterion (0-9)
-- Detailed, constructive feedback (2-3 sentences per criterion)
-- Specific suggestions for improvement (3-5 points)
-
-Return a JSON object with this exact structure:
-{
-  "criteria": {
-    "taskResponse": { "band": 6.5, "feedback": "Detailed feedback about task response" },
-    "coherenceCohesion": { "band": 6.5, "feedback": "Detailed feedback about coherence and cohesion" },
-    "lexicalResource": { "band": 6.5, "feedback": "Detailed feedback about vocabulary use" },
-    "grammaticalRange": { "band": 6.5, "feedback": "Detailed feedback about grammar" }
-  },
-  "overallBand": 6.5,
-  "summary": "2-3 sentences summarizing overall performance with key strengths and areas for improvement",
-  "improvements": ["Specific improvement suggestion 1", "Specific improvement suggestion 2", "Specific improvement suggestion 3", "Specific improvement suggestion 4", "Specific improvement suggestion 5"]
-}`;
-
-    // Get AI evaluations using OpenAI service
-    const [task1Evaluation, task2Evaluation] = await Promise.all([
-      openAIService.evaluateWriting(task1Prompt),
-      openAIService.evaluateWriting(task2Prompt),
-    ]);
-
-    // Calculate word counts
-    const task1WordCount = task1.split(/\s+/).filter((w) => w.length > 0).length;
-    const task2WordCount = task2.split(/\s+/).filter((w) => w.length > 0).length;
-
-    // Calculate final scores (Task 2 is weighted double)
-    const finalOverall = (task1Evaluation.overallBand + task2Evaluation.overallBand * 2) / 3;
-    const roundedFinal = Math.round(finalOverall * 2) / 2;
-
-    console.log('✅ Writing evaluation completed');
-    console.log('Task 1 Band:', task1Evaluation.overallBand);
-    console.log('Task 2 Band:', task2Evaluation.overallBand);
-    console.log('Final Overall Band:', roundedFinal);
-
-    res.status(httpStatus.OK).json({
-      success: true,
-      task1: {
-        ...task1Evaluation,
-        wordCount: task1WordCount,
-      },
-      task2: {
-        ...task2Evaluation,
-        wordCount: task2WordCount,
-      },
-      finalOverall: roundedFinal,
-    });
-  } catch (error) {
-    console.error('❌ AI Evaluation Error:', error);
-
-    // Return fallback evaluation if AI fails
-    const fallbackEvaluation = getFallbackEvaluation(task1, task2);
-
-    res.status(httpStatus.OK).json({
-      success: true,
-      ...fallbackEvaluation,
-      aiEvaluated: false,
-      fallback: true,
-    });
-  }
-});
-
-/**
- * Get fallback evaluation when AI is unavailable
- */
-const getFallbackEvaluation = (task1, task2) => {
-  const task1WordCount = task1.split(/\s+/).filter((w) => w.length > 0).length;
-  const task2WordCount = task2.split(/\s+/).filter((w) => w.length > 0).length;
-
-  // Basic Task 1 evaluation
-  const task1Score = calculateBasicScore(task1, task1WordCount, 100);
-
-  // Basic Task 2 evaluation
-  const task2Score = calculateBasicScore(task2, task2WordCount, 250);
-
-  const finalOverall = (task1Score.overallBand + task2Score.overallBand * 2) / 3;
-  const roundedFinal = Math.round(finalOverall * 2) / 2;
-
-  return {
-    task1: {
-      ...task1Score,
-      wordCount: task1WordCount,
-    },
-    task2: {
-      ...task2Score,
-      wordCount: task2WordCount,
-    },
-    finalOverall: roundedFinal,
-    fallbackReason: 'AI service unavailable',
-  };
-};
-
-/**
- * Calculate basic score based on word count and simple metrics
- */
-const calculateBasicScore = (text, wordCount, targetWords) => {
-  let baseBand = 5.0;
-  const feedback = [];
-  const improvements = [];
-
-  // Word count check
-  if (wordCount < targetWords * 0.5) {
-    baseBand = 4.0;
-    feedback.push(`Word count (${wordCount}) is significantly below the required ${targetWords} words.`);
-    improvements.push(`Expand your response to reach the minimum word count of ${targetWords} words.`);
-  } else if (wordCount < targetWords * 0.75) {
-    baseBand = 5.0;
-    feedback.push(`Word count (${wordCount}) is below the recommended ${targetWords} words.`);
-    improvements.push(`Develop your ideas further to reach ${targetWords} words.`);
-  } else if (wordCount >= targetWords) {
-    baseBand = 6.0;
-    feedback.push(`Good word count of ${wordCount} words.`);
-  } else {
-    baseBand = 5.5;
-    feedback.push(`Word count (${wordCount}) is acceptable but could be expanded.`);
-  }
-
-  // Check for paragraphs
-  const paragraphs = text.split(/\n\n+/).filter((p) => p.trim().length > 0);
-  if (paragraphs.length >= 3) {
-    baseBand += 0.5;
-    feedback.push('Good paragraph structure with clear organization.');
-  } else {
-    improvements.push('Use paragraphs to organize your ideas more clearly.');
-  }
-
-  // Check for linking words
-  const linkingWords = [
-    'however',
-    'moreover',
-    'furthermore',
-    'therefore',
-    'consequently',
-    'additionally',
-    'in addition',
-    'on the other hand',
-    'nevertheless',
-    'nonetheless',
-  ];
-  const hasLinkingWords = linkingWords.some((word) => text.toLowerCase().includes(word));
-
-  if (hasLinkingWords) {
-    baseBand += 0.5;
-    feedback.push('Good use of linking words to connect ideas.');
-  } else {
-    improvements.push('Use more linking words to improve cohesion between sentences and paragraphs.');
-  }
-
-  // Cap at 7.5 for basic evaluation
-  baseBand = Math.min(7.5, baseBand);
-  const roundedBand = Math.round(baseBand * 2) / 2;
-
-  return {
-    criteria: {
-      taskAchievement: {
-        band: roundedBand - 0.5,
-        feedback: `Based on word count and structure. ${feedback[0] || ''}`,
-      },
-      coherenceCohesion: {
-        band: roundedBand,
-        feedback: paragraphs.length >= 3 ? 'Good paragraph organization.' : 'Consider better paragraph structure.',
-      },
-      lexicalResource: {
-        band: roundedBand - 0.5,
-        feedback: hasLinkingWords ? 'Adequate vocabulary range.' : 'Vocabulary range is limited.',
-      },
-      grammaticalRange: {
-        band: roundedBand - 0.5,
-        feedback: 'Basic evaluation - grammar not analyzed in detail.',
-      },
-    },
-    overallBand: roundedBand,
-    summary: feedback.join(' ') || 'Basic evaluation completed.',
-    improvements: improvements.length ? improvements : ['Review IELTS writing criteria for higher band scores.'],
-  };
-};
 
 /**
  * Check if user is eligible to take IELTS test
@@ -281,6 +40,11 @@ const checkTestEligibility = catchAsync(async (req, res) => {
  */
 const evaluateWriting = async (req, res) => {
   try {
+    // Only a copy of the website that marks in the browser calls this. The
+    // current one has its writing marked while the attempt is saved.
+    if (!config.tests.oldSiteSupport) {
+      return res.status(410).json({ error: 'gone' });
+    }
     if (!ieltsWritingEvaluationService.isConfigured()) {
       return res.status(503).json({ error: 'scoring_not_configured' });
     }
@@ -307,6 +71,57 @@ const evaluateWriting = async (req, res) => {
   }
 };
 
+/**
+ * POST /v1/ielts-tests/paper — the content of one attempt (a reading passage,
+ * a listening set, two writing prompts) without the answer key, and the token
+ * that says which it was.
+ */
+const createPaper = catchAsync(async (req, res) => {
+  res.send(testPaperService.createIeltsPaper(req.body));
+});
+
+/**
+ * Mark an attempt that answers a paper the server gave out, and put the
+ * server's marks on the request in place of anything the browser sent.
+ * @returns {Promise<Object|null>} the full result for the student's results
+ *   page; null for an attempt from a copy of the website that marked itself
+ */
+const markOnServer = async (req) => {
+  // Never taken from the request: these say what the server did.
+  const { paperToken, markedBy, paperId, ...sent } = req.body;
+  if (!paperToken) {
+    if (!config.tests.oldSiteSupport) {
+      throw new ApiError(httpStatus.BAD_REQUEST, 'This page is out of date. Please refresh it and take the test again.');
+    }
+    req.body = { ...sent, markedBy: 'client' };
+    return null;
+  }
+  const paper = testPaperService.readPaper(paperToken, 'ielts');
+  if (await IeltsTest.exists({ paperId: paper.pid })) {
+    throw new ApiError(httpStatus.CONFLICT, 'This test has already been submitted.');
+  }
+  const marked = await testPaperService.markIeltsPaper(paperToken, sent.answers, {
+    evaluate: ieltsWritingEvaluationService.evaluateWriting,
+    // Left unscored, never refused, when the scorer is not set up or its
+    // ceiling is reached (see makeWritingScorerGate).
+    available: ieltsWritingEvaluationService.isConfigured() && !req.writingScorerBusy,
+  });
+  req.body = {
+    ...sent,
+    scores: marked.scores,
+    testType: marked.module,
+    contentIds: marked.contentIds,
+    aiEvaluated: marked.aiEvaluated,
+    paperId: marked.paperId,
+    markedBy: 'server',
+  };
+  return {
+    scores: marked.scores,
+    aiEvaluated: marked.aiEvaluated,
+    aiEvaluationMessage: marked.aiEvaluationMessage,
+  };
+};
+
 const createIELTSTest = catchAsync(async (req, res) => {
   // A signed-in student's verified phone is authoritative: never save an
   // attempt under whatever number the client happened to send.
@@ -315,7 +130,8 @@ const createIELTSTest = catchAsync(async (req, res) => {
   }
   const { phone } = req.body;
 
-  console.log('📝 Creating IELTS test:', req.body);
+  // The attempt is not written to the log. It used to be, whole and twice:
+  // name, phone, email, date of birth, both essays and every answer.
 
   // Check eligibility before creating test
   const eligibility = await ieltsTestService.checkUserEligibility(phone);
@@ -323,45 +139,20 @@ const createIELTSTest = catchAsync(async (req, res) => {
   if (!eligibility.canTakeTest) {
     throw new ApiError(httpStatus.FORBIDDEN, eligibility.message);
   }
-  console.log(req.body);
-  // If writing scores are not provided, evaluate them with AI
-  if (req.body.answers?.writing && !req.body.scores?.writing) {
-    try {
-      console.log('🤖 Evaluating writing with AI...');
-      const writingEvaluation = await legacyEvaluateWriting(
-        {
-          body: {
-            task1: req.body.answers.writing.task1 || '',
-            task2: req.body.answers.writing.task2 || '',
-          },
-        },
-        { status: () => ({ json: (data) => data }) }
-      );
 
-      // Add AI evaluation to scores
-      if (writingEvaluation.success) {
-        req.body.scores = {
-          ...req.body.scores,
-          writing: {
-            bandScore: writingEvaluation.finalOverall,
-            task1: writingEvaluation.task1,
-            task2: writingEvaluation.task2,
-            details: {
-              task1: writingEvaluation.task1,
-              task2: writingEvaluation.task2,
-            },
-          },
-        };
+  // Writing is scored before the attempt is sent here, through
+  // POST /evaluate-writing above. An attempt that arrives with writing answers
+  // and no writing score is saved as it is, without one.
+  //
+  // There used to be a second scorer here for that case. It called a
+  // catchAsync-wrapped helper as if it were a plain function, so its result
+  // never came back, and when either task was empty the helper's rejection was
+  // handled by nobody: one request with no sign-in ended the whole process
+  // (index.js exits on an unhandled rejection). Its fallback also made a band
+  // up from the word count, which the site deliberately never does.
 
-        req.body.aiEvaluated = true;
-        console.log('✅ AI evaluation completed successfully', writingEvaluation);
-      }
-    } catch (error) {
-      console.error('❌ Failed to evaluate writing with AI:', error);
-      // Continue with test creation even if AI evaluation fails
-      req.body.aiEvaluated = false;
-    }
-  }
+  // The marks are the server's whenever the attempt answers a paper it gave out.
+  const result = await markOnServer(req);
 
   // Link the attempt to the signed-in ulearn student (optional auth middleware);
   // anonymous submissions leave studentId null and work exactly as before.
@@ -369,7 +160,17 @@ const createIELTSTest = catchAsync(async (req, res) => {
     req.body.studentId = req.ulearnStudent.id;
   }
 
-  const ieltsTest = await ieltsTestService.createIELTSTest(req.body);
+  let ieltsTest;
+  try {
+    ieltsTest = await ieltsTestService.createIELTSTest(req.body);
+  } catch (error) {
+    // Two copies of one paper arriving together both pass the check in
+    // markOnServer; the index on paperId lets one in.
+    if (error && error.code === 11000 && error.keyPattern && error.keyPattern.paperId) {
+      throw new ApiError(httpStatus.CONFLICT, 'This test has already been submitted.');
+    }
+    throw error;
+  }
 
   if (req.ulearnStudent) {
     // fire-and-forget summary cache update — never blocks or fails the response
@@ -377,7 +178,7 @@ const createIELTSTest = catchAsync(async (req, res) => {
   }
 
   // Send Slack notification for completed tests
-  if (ieltsTest.status === 'Completed') {
+  if (ieltsTest.testStatus === 'Completed') {
     const slackBody = {
       attachments: [
         {
@@ -413,7 +214,10 @@ const createIELTSTest = catchAsync(async (req, res) => {
     // }
   }
 
-  res.status(httpStatus.CREATED).send(ieltsTest);
+  // `result` is what the student's results page shows. It has what the record
+  // does not keep (each writing criterion, the lists of feedback) and nothing
+  // of the answer key.
+  res.status(httpStatus.CREATED).send(result ? { ...ieltsTest.toJSON(), result } : ieltsTest);
 });
 
 /**
@@ -440,7 +244,6 @@ const getIELTSTests = catchAsync(async (req, res) => {
   }
 
   const options = pick(req.query, ['sortBy', 'limit', 'page']);
-  console.log('Filter:', filter, 'Options:', options);
 
   const result = await ieltsTestService.queryIELTSTests(filter, options);
 
@@ -609,6 +412,7 @@ const exportTestResults = catchAsync(async (req, res) => {
 });
 
 module.exports = {
+  createPaper,
   evaluateWriting,
   checkTestEligibility,
   createIELTSTest,

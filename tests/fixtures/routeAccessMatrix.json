@@ -24,8 +24,8 @@
     "admin": "answers"
   },
   "DELETE /v1/aptitude-tests/:id": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
@@ -136,8 +136,8 @@
     "admin": "answers"
   },
   "DELETE /v1/ielts-tests/:testId": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
@@ -152,8 +152,8 @@
     "admin": "answers"
   },
   "DELETE /v1/majors/:majorId": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
@@ -240,24 +240,24 @@
     "admin": "answers"
   },
   "DELETE /v1/testQuestions/:id": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
     "admin": "answers"
   },
   "DELETE /v1/testQuestions/section/:section": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
     "admin": "answers"
   },
   "DELETE /v1/testQuestions/testType/:testType": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
@@ -560,24 +560,24 @@
     "admin": "answers"
   },
   "GET /v1/aptitude-tests": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
     "admin": "answers"
   },
   "GET /v1/aptitude-tests/:id": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
     "admin": "answers"
   },
   "GET /v1/aptitude-tests/search/:text": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
@@ -1152,72 +1152,72 @@
     "admin": "answers"
   },
   "GET /v1/ielts-tests": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
     "admin": "answers"
   },
   "GET /v1/ielts-tests/:testId": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
     "admin": "answers"
   },
   "GET /v1/ielts-tests/dashboard": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
     "admin": "answers"
   },
   "GET /v1/ielts-tests/export": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
     "admin": "answers"
   },
   "GET /v1/ielts-tests/history/:phone": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
     "admin": "answers"
   },
   "GET /v1/ielts-tests/latest/:phone": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
     "admin": "answers"
   },
   "GET /v1/ielts-tests/search/:text": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
     "admin": "answers"
   },
   "GET /v1/ielts-tests/statistics": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
     "admin": "answers"
   },
   "GET /v1/ielts-tests/stats/:phone": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
@@ -1288,24 +1288,24 @@
     "admin": "answers"
   },
   "GET /v1/majors": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
     "admin": "answers"
   },
   "GET /v1/majors/:majorId": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
     "admin": "answers"
   },
   "GET /v1/majors/search/:text": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
@@ -1632,8 +1632,8 @@
     "admin": "answers"
   },
   "GET /v1/testQuestions": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
@@ -1664,8 +1664,8 @@
     "admin": "answers"
   },
   "GET /v1/testQuestions/search/:text": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
@@ -1944,8 +1944,8 @@
     "admin": "answers"
   },
   "PATCH /v1/aptitude-tests/:id": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
@@ -2040,8 +2040,8 @@
     "admin": "answers"
   },
   "PATCH /v1/ielts-tests/:testId": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
@@ -2056,16 +2056,16 @@
     "admin": "answers"
   },
   "PATCH /v1/majors/:majorId": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
     "admin": "answers"
   },
   "PATCH /v1/majors/update-qualified": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
@@ -2160,8 +2160,8 @@
     "admin": "answers"
   },
   "PATCH /v1/testQuestions/:id": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
@@ -2368,6 +2368,14 @@
     "admin": "answers"
   },
   "POST /v1/aptitude-tests": {
+    "noToken": "answers",
+    "noRole": "answers",
+    "staff": "answers",
+    "subAgent": "refused",
+    "schoolCounselor": "refused",
+    "admin": "answers"
+  },
+  "POST /v1/aptitude-tests/paper": {
     "noToken": "answers",
     "noRole": "answers",
     "staff": "answers",
@@ -2632,8 +2640,8 @@
     "admin": "refused"
   },
   "POST /v1/ielts-tests/:testId/send-whatsapp": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
@@ -2655,9 +2663,17 @@
     "schoolCounselor": "refused",
     "admin": "answers"
   },
-  "POST /v1/ielts-tests/reset-attempts/:phone": {
+  "POST /v1/ielts-tests/paper": {
     "noToken": "answers",
     "noRole": "answers",
+    "staff": "answers",
+    "subAgent": "refused",
+    "schoolCounselor": "refused",
+    "admin": "answers"
+  },
+  "POST /v1/ielts-tests/reset-attempts/:phone": {
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",
@@ -2920,8 +2936,8 @@
     "admin": "answers"
   },
   "POST /v1/testQuestions": {
-    "noToken": "answers",
-    "noRole": "answers",
+    "noToken": "refused",
+    "noRole": "refused",
     "staff": "answers",
     "subAgent": "refused",
     "schoolCounselor": "refused",

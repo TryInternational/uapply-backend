@@ -79,6 +79,13 @@ const ieltsTestSchema = new mongoose.Schema(
           type: String,
           enum: ['Expert User', 'Very Good User', 'Good User', 'Competent User', 'Modest User', 'Limited User'],
         },
+        // True when the overall band rests on fewer than the three sections:
+        // writing is left unscored when the scorer could not be reached, and
+        // the band is then the mean of reading and listening only. The site
+        // has always sent these two; they were not in the schema, so they were
+        // dropped and the record looked like a full result.
+        partial: Boolean,
+        sectionsCounted: Number,
       },
       reading: {
         bandScore: {
@@ -98,6 +105,8 @@ const ieltsTestSchema = new mongoose.Schema(
           min: 0,
           max: 9,
         },
+        // true when writing could not be scored (bandScore is then empty)
+        unavailable: Boolean,
         task1: {
           bandScore: Number,
           wordCount: Number,
@@ -131,6 +140,28 @@ const ieltsTestSchema = new mongoose.Schema(
     },
     testVersion: {
       type: String,
+    },
+    // Was the writing scored by the AI scorer? False when it was left unscored
+    // or when nothing was written.
+    aiEvaluated: Boolean,
+    // Who worked the bands out: 'server' (it gave the paper out without the
+    // key and marked the answers) or 'client' (an older copy of the website
+    // marked in the browser and sent the bands).
+    markedBy: {
+      type: String,
+      enum: ['server', 'client'],
+    },
+    // The paper this attempt answers; one attempt per paper.
+    paperId: { type: String },
+    // Which reading passage, listening set and writing prompts this attempt
+    // drew. The question ids (r1…r10, l1…l7) are the same in every passage and
+    // set, so without this the stored answers cannot be told apart or marked
+    // again. The ids are the ones in the site's question bank.
+    contentIds: {
+      reading: { type: String, trim: true },
+      listening: { type: String, trim: true },
+      task1: { type: String, trim: true },
+      task2: { type: String, trim: true },
     },
 
     // Test Duration
@@ -427,6 +458,7 @@ ieltsTestSchema.index({ status: 1 });
 ieltsTestSchema.index({ 'scores.overall.bandScore': -1 });
 ieltsTestSchema.index({ completedAt: -1 });
 ieltsTestSchema.index({ whatsappStatus: 1 });
+ieltsTestSchema.index({ paperId: 1 }, { unique: true, partialFilterExpression: { paperId: { $type: 'string' } } });
 
 // Add plugins
 ieltsTestSchema.plugin(toJSON);

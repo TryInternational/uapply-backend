@@ -1,0 +1,2902 @@
+[
+  {
+    "id": "ma-001",
+    "question": "\\(\\frac{80 - 6(\\frac{36}{9})}{0.25} =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "416",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "224",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "188",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "104",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-002",
+    "question": "إذا كان \\(27^m \\times 3^2 = 3^4 \\times 9^8\\) فإن \\(m =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "3",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "6",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "8",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "15",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-003",
+    "question": "إذا كان ناتج ضرب عددين يساوي 5 وكان أحد هذين العددين يساوي \\(\\frac{3}{2}\\)، فإن ناتج جمع العددين هو:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(4\\frac{1}{3}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(4\\frac{2}{3}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(4\\frac{5}{6}\\)",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "\\(5\\frac{1}{6}\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-004",
+    "question": "\\(\\frac{x^2}{\\sqrt{1-x^2}} - \\sqrt{1-x^2} =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\frac{-1}{\\sqrt{1-x^2}}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\frac{1}{\\sqrt{1-x^2}}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\frac{1-2x^2}{\\sqrt{1-x^2}}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(\\frac{2x^2-1}{\\sqrt{1-x^2}}\\)",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-005",
+    "question": "إذا كان العدد 3 أحد حلول المعادلة \\(x^2 + 2x + k = 5\\) حيث \\(k\\) عدد ثابت، فإن الحل الآخر للمعادلة هو:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(-5\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\(-2\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(-1\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(-3\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-006",
+    "question": "إذا كان طول قطر مربع يساوي \\(\\sqrt{10}\\) فإن مساحة المربع هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "40",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "20",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "10",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "5",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-007",
+    "question": "إذا كانت المساحة الكلية للمكعب \\(A\\) تساوي \\(1350\\ \\text{cm}^2\\) والمساحة الكلية للمكعب \\(B\\) تساوي \\(600\\ \\text{cm}^2\\)، فإن طول ضلع المكعب \\(A\\) يزيد عن طول ضلع المكعب \\(B\\) بمقدار:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(25\\ \\text{cm}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(15\\ \\text{cm}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(5\\ \\text{cm}\\)",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-008",
+    "question": "\\(\\frac{4x^3 - 2x}{2x + 1} =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(2x^2 + x + \\frac{1}{2} - \\frac{\\frac{1}{2}}{2x+1}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(2x^2 - x - \\frac{1}{2} + \\frac{\\frac{1}{2}}{2x+1}\\)",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "\\(2x^2 + x - \\frac{1}{2} + \\frac{\\frac{1}{2}}{2x+1}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(2x^2 - x + \\frac{1}{2} - \\frac{\\frac{1}{2}}{2x+1}\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-009",
+    "question": "بيّن أياً من المتباينات التالية تكافئ المتباينة \\(-4 < x < 8\\)؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(|x - 1| < 7\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(|x + 2| < 6\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(|x + 3| < 5\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(|x - 2| < 6\\)",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-010",
+    "question": "إن مجموعة الحل للمعادلة \\(\\frac{1}{x^2} + \\frac{1}{x} - 12 = 0\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\{2\\sqrt{2}, \\sqrt{3}\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\{2\\sqrt{2}\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\{-\\frac{1}{4}, \\frac{1}{3}\\}\\)",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-011",
+    "question": "إذا كان \\(y = \\frac{x}{1 - xz}\\) فإن \\(z =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\frac{1}{x}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\frac{1}{1-xy}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\frac{1}{xy}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(\\frac{y-x}{xy}\\)",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-012",
+    "question": "إن مجموعة الحل للمتباينة \\(|\\frac{x}{3}| > \\frac{1}{2}\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\((-\\infty, -6) \\cup (6, \\infty)\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\((-6, 6)\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\((\\frac{3}{2}, \\infty)\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-013",
+    "question": "إذا كانت \\(f(x) = x - 1\\) عندما \\(x \\geq 3\\) و \\(f(x) = 3 - x^2\\) عندما \\(x < 3\\)، فإن \\(f(8) + f(-1) =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "9",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "11",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "5",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(-5\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-014",
+    "question": "إذا كانت \\(f(x) = \\frac{1}{x-3}\\) عندما \\(x < -1\\) و \\(f(x) = \\frac{\\sqrt{1-x}}{x}\\) عندما \\(x > 1\\)، فإن مجال الدالة \\(f\\) هو:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\mathbb{R} \\setminus \\{0, 3\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\phi\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\((-\\infty, -1) \\cup (1, \\infty)\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-015",
+    "question": "إذا ارتفع سعر النحاس بنسبة 25% ثم انخفض السعر بنسبة 20% فإن السعر النهائي يكون:",
+    "options": [
+      {
+        "key": 1,
+        "text": "أقل بمقدار 5% من السعر الأصلي",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "أكثر بمقدار 5% من السعر الأصلي",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "نفس السعر الأصلي",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-016",
+    "question": "إذا كانت نسبة 6 بالمئة من العدد \\(x\\) تساوي 7.5، فإن نسبة 36% من \\(x\\) تساوي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "36",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "42",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "45",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "48",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-017",
+    "question": "يتبع سامي نظاماً غذائياً يكفل له نقصان 10% من وزنه كل شهر. إذا كان وزن سامي الآن 100 كلغ فإن وزنه بعد شهرين هو:",
+    "options": [
+      {
+        "key": 1,
+        "text": "80 كلغ",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "79 كلغ",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "81 كلغ",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-018",
+    "question": "في إحدى المدارس العربية، يتم تدريس الإنجليزية والفرنسية باعتبارهما لغتين أجنبيتين. إذا كان يتوجب على كل تلميذ أن يدرس إحدى هاتين اللغتين على الأقل، فما هو عدد تلاميذ المدرسة إذا علمت أن عدد الذين يدرسون الإنجليزية هو 681 وعدد الدارسين للفرنسية هو 357 وعدد الذين يدرسون اللغتين معاً هو 41؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "1079",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "1038",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "997",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "993",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-019",
+    "question": "خزان ماء مملوء إلى منتصفه، إذا أضفنا 10 جالون من الماء يصبح مملوءاً إلى \\(\\frac{7}{8}\\) من سعته. فما هي سعة الخزان مقدرة بالجالون؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(26\\frac{2}{3}\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\(24\\frac{3}{8}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(28\\frac{1}{8}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(24\\frac{2}{3}\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-020",
+    "question": "إن مجموعة الحل للمعادلة \\(|x + 1| = x + 1\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\{0\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\{1\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\mathbb{R}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\([-1, \\infty)\\)",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-021",
+    "question": "بسّط \\(\\frac{(a^{-2}b)^{-4}(ab)^{-3}}{a^{-4}}\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\frac{a^5}{b^7}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\frac{a^9}{b^{-7}}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\frac{a^{-5}}{b^{-7}}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(\\frac{a^9}{b^7}\\)",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-022",
+    "question": "إن مجموعة الحل للمعادلة \\(|2x + 1| = 1\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\{0\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\{-1\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\{1, -1\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-023",
+    "question": "إذا كانت \\(f(x) = \\sqrt{x - 5}\\) عندما \\(x > 3\\) و \\(f(x) = \\frac{1}{x+5}\\) عندما \\(x < 0\\)، فإن مجال الدالة \\(f\\) هو:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\mathbb{R} \\setminus \\{-5\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\((-\\infty, -5) \\cup (-5, 0) \\cup [5, \\infty)\\)",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "\\((-\\infty, 0) \\cup (3, \\infty)\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\([5, \\infty)\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-024",
+    "question": "\\((\\frac{9}{4})^{-\\frac{5}{2}} (\\frac{2}{3})^{-3} =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\((\\frac{2}{3})^2\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\(\\frac{9}{4}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\((\\frac{3}{4})^2\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(\\frac{3}{2}\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-025",
+    "question": "إذا كان \\(x^3 < 0\\) فإن \\(\\sqrt{25x^2} + 5x\\) تساوي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(5x^{\\sqrt{2}} + 5x\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(10x\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "صفر",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-026",
+    "question": "إذا كانت \\(f(x) = \\frac{x^2}{2x^2 + 5x + 3}\\) فإن \\(f(x+1)\\) تساوي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\frac{x^2 + 2x + 1}{2x^2 + 9x + 10}\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\(\\frac{x^2 + 1}{2x^2 + 5x + 4}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\frac{x^2 + 1}{2x^2 + 9x + 5}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(\\frac{x^2 + 2x + 1}{2x^2 + 6x + 10}\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-027",
+    "question": "إن مجموعة الحل للمتباينة \\(|5 - 3x| < 7\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\((-\\infty, -\\frac{2}{3}) \\cup (4, \\infty)\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\((-\\infty, -\\frac{2}{3})\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\((-1, 4)\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\((-\\frac{2}{3}, 4)\\)",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-028",
+    "question": "إذا كان \\(y = \\frac{x}{x+1}\\) فإن \\(x =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\frac{y}{1-y}\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\(\\frac{y}{y-1}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\frac{y+1}{y}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(\\frac{1-y}{y}\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-029",
+    "question": "\\(\\frac{2}{x-1} - \\frac{1}{x+2} =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\frac{x-5}{x^2+x-2}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\frac{x+1}{x^2+x-2}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\frac{x+5}{x^2+x-2}\\)",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "\\(\\frac{x-1}{x^2+x-2}\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-030",
+    "question": "التحليل الكامل للمقدار \\((a+2b)^2 - 3(a+2b) - 10\\) هو:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\((a+2b-2)(a+2b+5)\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\((a+2b+2)(a+2b+5)\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\((a+2b+2)(a+2b-5)\\)",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-031",
+    "question": "التحليل الكامل للمقدار \\(x^2 - z^2 - 6xy + 9y^2\\) هو:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\((x-3y+z)(x-3y-z)\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\((x+3y+z)(x-3y-z)\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\((x+3y-z)(x-3y-z)\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-032",
+    "question": "إذا كانت 25 أرنباً تستهلك 90 كلغ من الطعام خلال يومين، فما كمية الطعام التي تستهلكها 10 أرانب خلال أسبوع؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "199 كلغ",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "112 كلغ",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "140 كلغ",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "126 كلغ",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-033",
+    "question": "إن مجموعة الحل للمعادلة \\(x^3 + 10x = 7x^2\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\{2, 5\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\{0, 2, 3\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\{2, 5, 3\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-034",
+    "question": "بمناسبة التنزيلات خفّض محل سعر غسالة بنسبة 35%، فأصبح سعرها بعد التخفيض 92.950 د.ك. فما هو سعرها قبل التنزيلات؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "135 د.ك",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "153 د.ك",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "145 د.ك",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "143 د.ك",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-035",
+    "question": "عندما يتحول الماء إلى جليد يزداد حجمه بنسبة 6%. إذا كان لدينا 768.5 سم مكعب من الجليد، فما حجم الماء الذي تكوّن منه هذا الجليد؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "725 سم مكعب",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "735 سم مكعب",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "745 سم مكعب",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "722.39 سم مكعب",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-036",
+    "question": "مكعبان \\(A\\) و \\(B\\)، طول ضلع المكعب \\(A\\) يزيد بمقدار 2 عن طول ضلع المكعب \\(B\\). إذا كانت المساحة الكلية للمكعب \\(A\\) تساوي 54، فإن حجم المكعب \\(B\\) يساوي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(1\\ \\text{cm}^3\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\(8\\ \\text{cm}^3\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(125\\ \\text{cm}^3\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-037",
+    "question": "يكفي مخزون الماء في أحد الفنادق 8 أيام لجميع النزلاء. إذا كان عدد النزلاء الحاليين 40% فقط من العدد الكامل، فكم يوماً يكفي مخزون الماء؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "5 أيام",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "25 يوماً",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "20 يوماً",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "40 يوماً",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-038",
+    "question": "إذا كانت \\(f(x) = 1 - \\frac{1}{x+1}\\) و \\(g(x) = \\frac{1}{f(x)}\\) فإن \\((f \\circ g)(x) =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\frac{x+1}{2x+1}\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\(\\frac{2x+1}{x+1}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "1",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(x\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-039",
+    "question": "اشترى فاكهاني 50 كلغ من التفاح بسعر 250 فلس للكيلو الواحد، فوجد أن 10 كلغ منها فاسدة لا تصلح للبيع. بكم يبيع الكيلو الواحد من الباقي ليكون ربحه الكلي 2.5 د.ك؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "340 فلس",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "395 فلس",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "375 فلس",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "350 فلس",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-040",
+    "question": "إذا كان \\(x\\) عاملاً ينهون عملاً ما خلال \\(y\\) يوماً، فكم عاملاً نحتاج لإنهاء نفس العمل خلال \\(3y\\) يوماً؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(3x\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(3y\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\frac{x}{3}\\)",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "\\(\\frac{y}{3}\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-041",
+    "question": "مجموعة الحل للمعادلة \\(2x^2 + x - 28 = 0\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\{\\frac{7}{2}, -4\\}\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\(\\{4, -\\frac{7}{2}\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\{4, 7\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(\\{-4, 7\\}\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-042",
+    "question": "مجموعة الحل للمعادلة \\(|7x + 5| + 2 = 0\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\{-1\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\{-\\frac{3}{7}\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\{-1, -\\frac{3}{4}\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-043",
+    "question": "مجموعة الحل للمتباينة \\(x^2 + 9 \\leq 6x\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\phi\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\mathbb{R}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\([-3, 3]\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-044",
+    "question": "ليكن كل من \\(x, y\\) عدداً حقيقياً بحيث \\(x < y\\) فإن \\((x+y) + |x-y| =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(2x\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(x - y\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(2y\\)",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "\\(2(x+y)\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-045",
+    "question": "\\(x^3 + y^3 =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\((x+y)(x^2+xy+y^2)\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\((x+y)(x^2-xy+y^2)\\)",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "\\((x+y)(x^2+2xy+y^2)\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\((x+y)(x^2-2xy+y^2)\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-046",
+    "question": "\\(\\frac{1}{x^2+x} - \\frac{1}{x} =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\frac{-1}{x+1}\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\(\\frac{x}{x+1}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\frac{2-x}{x^2+x}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(\\frac{2-x}{x(x^2+x)}\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-047",
+    "question": "إذا قمت بتبسيط \\(\\frac{(x+1)^3 - 1}{x}\\) ثم قمت بعد ذلك بالتعويض بالقيمة \\(x = 0\\)، فإنك تحصل على:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\infty\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "3",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "صفر",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "1",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-048",
+    "question": "طول الطريق بين مدينتين \\(A\\) و \\(B\\) هو 300km. انطلقت في نفس اللحظة سيارتان، واحدة من \\(A\\) باتجاه \\(B\\) والثانية من \\(B\\) باتجاه \\(A\\). بعد كم دقيقة تلتقي السيارتان علماً بأن سرعة الأولى 80km/hour وسرعة الثانية 70km/hour؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "150 min",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "300 min",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "120 min",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "180 min",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-049",
+    "question": "ارتفعت الأسعار 20% في شهر يناير ثم ارتفعت ثانية 10% في شهر فبراير. إذا كان ثمن سلعة 100 دينار كويتي في أول يناير فما هو ثمنها في أول مارس؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "130 دينار كويتي",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "132 دينار كويتي",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "128 دينار كويتي",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "136 دينار كويتي",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-050",
+    "question": "اشترى صاحب بقالة 20 kg من التفاح ليبيعها في بقالته ودفع 200 فلس ثمناً للكيلو الواحد. لكنه وجد أن 4 kg منها متعفنة ولا تصلح للبيع. بكم يبيع الكيلو الواحد مما تبقى ليكون ربحه فيها 100%؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "500 فلس",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "400 فلس",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "300 فلس",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "600 فلس",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-051",
+    "question": "يشتغل العاملون في أحد المصانع 8 ساعات يومياً. أرادت إدارة المصنع تخفيض عدد العمال بنسبة \\(x\\%\\) دون أن يتأثر مستوى الإنتاج اليومي، لذا اضطرت الإدارة إلى رفع ساعات العمل اليومية لباقي العمال إلى 10 ساعات. أوجد قيمة \\(x\\).",
+    "options": [
+      {
+        "key": 1,
+        "text": "25",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "8",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "10",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "20",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-052",
+    "question": "ليكن \\(x, y\\) عددين حقيقيين موجبين وحاصل ضربهما 100. ما هي أكبر قيمة يمكن أن يأخذها العدد \\(x\\)؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "100",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "200",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "10",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-053",
+    "question": "أوجد مجال الدالة \\(f(x) = \\frac{\\sqrt{1-x^2}}{\\sqrt{1-x}}\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\([-1, 1)\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\(\\mathbb{R} \\setminus \\{1\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\([-1, \\infty)\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\((-1, 1)\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-054",
+    "question": "لتكن الدالة \\(f(x) = 2x + 1\\) و \\(g(x) = x^2 - 3\\). أوجد \\(g \\circ f\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(4x^2 + 2x - 3\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(4x^2 + 4x - 3\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(4x^2 + 4x - 2\\)",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "\\(4x^2 + x - 2\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-055",
+    "question": "مجموعة الحل للمتباينة \\(\\frac{1}{x} < x\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\((1, \\infty)\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\((-1, 0) \\cup (1, \\infty)\\)",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "\\((-\\infty, -1)\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\((-1, 1)\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-056",
+    "question": "مجموعة الحل للمعادلة \\(\\frac{1}{2}x^{-\\frac{1}{2}} + \\frac{1}{3}x^{\\frac{1}{2}} = 0\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\{6\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\{3, 2\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\{\\frac{-3}{2}\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(\\phi\\)",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-057",
+    "question": "اسطوانة دائرية قائمة حجمها \\(36\\pi\\) قدم مكعب وارتفاعها 4 أقدام. أوجد نصف قطر قاعدتها؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "2 قدم",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "3 قدم",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "4 قدم",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "5 قدم",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-058",
+    "question": "صندوق على شكل متوازي مستطيلات مفتوح من فوق، قاعدته مربعة وارتفاعه 2 cm. أوجد طول ضلع القاعدة علماً بأن المساحة الإجمالية لسطح الصندوق هي \\(9\\ \\text{cm}^2\\).",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(2\\ \\text{cm}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(1\\ \\text{cm}\\)",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "\\(9\\ \\text{cm}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(-9\\ \\text{cm}\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-059",
+    "question": "في مقاييس الوزن الإمبراطورية يستخدم كل من «الستون» و «الرطل»، علماً بأن «الستون» الواحد يساوي 14 رطلاً ويساوي «الرطل» الواحد 450 غرام تقريباً. إذا كان وزن رجل يساوي 10 «ستون» و 10 «أرطال» فما هو وزن الرجل بالكيلوغرام؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "67.5 كلغ",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "77.5 كلغ",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "87.5 كلغ",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "57.5 كلغ",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-060",
+    "question": "دخل أحد المحلات في شهر نوفمبر يساوي \\(\\frac{2}{5}\\) دخله في شهر ديسمبر، كما أن دخله في يناير هو \\(\\frac{1}{4}\\) دخله في نوفمبر. إذا كان دخل المحل الإجمالي للأشهر الثلاثة 3000 دينار كويتي، فما هو دخله في نوفمبر؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "700 دينار كويتي",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "900 دينار كويتي",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "800 دينار كويتي",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "200 دينار كويتي",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-061",
+    "question": "عدد عناصر مجموعة الحل للمعادلة \\(-2x^2 - 3x + 5 = 0\\) هو:",
+    "options": [
+      {
+        "key": 1,
+        "text": "ثلاثة عناصر فقط",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "عنصران فقط",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "عنصر واحد فقط",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "صفر",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-062",
+    "question": "\\(\\frac{5}{3} - (\\frac{7}{2} - \\frac{7}{5}) =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\frac{-2}{3}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\frac{-1}{30}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\frac{-13}{30}\\)",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "\\(\\frac{-97}{30}\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-063",
+    "question": "\\(\\frac{t}{t+s} =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\frac{1}{1+s}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\frac{1}{s}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "صفر",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-064",
+    "question": "\\(\\sqrt{x^2 + y^2} =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(x + y\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(|x + y|\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(|x| + |y|\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-065",
+    "question": "مجموعة الحل للمتباينة \\(|x| \\geq x\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\mathbb{R}\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\([0, \\infty)\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\([-1, 1]\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-066",
+    "question": "\\(\\frac{(x^{-1}y^2z^{-3})^4}{(x^4y^{-5}z^6)^3} =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\frac{y^{23}}{x^{16}z^{30}}\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\(\\frac{x^8y^{23}}{z^{30}}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\frac{1}{x^{16}y^7z^{30}}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(\\frac{1}{x^{16}y^{-23}z^9}\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-067",
+    "question": "إذا كان \\(s = \\frac{5t-4}{2t+9}\\) فإن \\(t\\) تساوي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\frac{-(9s+4)}{2s-5}\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\(\\frac{9s+4}{2s-5}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\frac{2}{5}s - \\frac{9}{4}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(\\frac{2}{5}s + \\frac{9}{4}\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-068",
+    "question": "إذا كان \\(x < 0\\) فإن \\(\\sqrt[3]{27x^3} + \\sqrt{9x^2}\\) تساوي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(6x\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "صفر",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "\\(-6x\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-069",
+    "question": "\\(6x^2 - x - 12 =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\((x-2)(6x+6)\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\((3x-4)(2x+3)\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\((2x-3)(3x+4)\\)",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-070",
+    "question": "مجموعة الحل للمتباينة \\(\\frac{(x-1)(x-2)}{x} > 0\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\mathbb{R} \\setminus \\{0\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\((-\\infty, 1) \\cup (2, \\infty) \\setminus \\{0\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\((-\\infty, 0) \\cup (1, 2)\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\((0, 1) \\cup (2, \\infty)\\)",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-071",
+    "question": "مجال الدالة \\(f(x) = \\frac{x^{\\frac{3}{2}} - 1}{x}\\) هو:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\mathbb{R} \\setminus \\{0\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\([1, \\infty)\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\((0, \\infty)\\)",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-072",
+    "question": "إذا كانت \\(f(x) = 3x^2 - 8\\) فإن \\(f(2x-1)\\) تساوي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(12x^2 - 12x - 5\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\(12x^2 + 12x - 9\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(6x^2 + 2x - 9\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(6x^2 - 2x - 5\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-073",
+    "question": "يزيد طول ضلع مربع \\(A\\) بمقدار 4cm عن طول ضلع مربع \\(B\\). مساحة المربع \\(A\\) تزيد عن مساحة المربع \\(B\\) بمقدار:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(4\\ \\text{cm}^2\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(8\\ \\text{cm}^2\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(16\\ \\text{cm}^2\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-074",
+    "question": "\\(A\\) هو مثلث قائم الزاوية قاعدته \\(b\\)، ارتفاعه \\(h\\) ومساحته \\(x\\). إذا كان \\(B\\) مستطيلاً طوله \\(2b\\) وعرضه \\(2h\\) فإن مساحة \\(B\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(4x\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(8x\\)",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "\\(16x\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-075",
+    "question": "قام أحمد وعلي برحلة في سيارة تشاركا في قيادتها. إذا كانت المسافة التي قادها أحمد تساوي أربعة أضعاف المسافة التي قادها علي، ماهي النسبة المئوية للمسافة التي قاد خلالها علي من المسافة الكلية للرحلة؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "25%",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "80%",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "20%",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "5%",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-076",
+    "question": "إذا كنا نحتاج 3kg من بتلات الورد لإنتاج 5g من العطور، فكم من بتلات الورد نحتاج لإنتاج 870g من العطور؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "1450 kg",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "2610 kg",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "522 kg",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-077",
+    "question": "تمكنت شركة من بيع ثلث الغسالات التي استوردتها. ولما باعت عشرة غسالات إضافية بقي في المخازن نصف عدد الغسالات المستوردة. ماهو عدد الغسالات التي استوردتها الشركة؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "42",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "60",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "50",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-078",
+    "question": "إذا كان 200% من 40% من \\(x\\) يساوي 40% من \\(y\\)، فما هي النسبة المئوية من \\(x\\) إلى \\(y\\)؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "20%",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "40%",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "50%",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-079",
+    "question": "متوسط الأعداد 8 ، 13 ، \\(x\\) ، \\(y\\) هو 6. كما أن متوسط الأعداد 15 ، 9 ، \\(x\\) ، \\(x\\) هو 8. ماهي قيمة \\(y\\)؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(-1\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "4",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "6",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-080",
+    "question": "إذا كان \\(\\frac{a}{b} + a = 6\\) فإن \\(\\sqrt{\\frac{a + ab - 2b}{b}}\\) يساوي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\sqrt{6}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "2",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "4",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-081",
+    "question": "مجموعة الحل للمعادلة \\(6x^2 - 11x - 10 = 0\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\{\\frac{-5}{3}, 1\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\{\\frac{5}{3}, -1\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\{\\frac{-5}{2}, \\frac{2}{3}\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(\\{\\frac{5}{2}, \\frac{-2}{3}\\}\\)",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-082",
+    "question": "مجموعة الحل للمعادلة \\(x^2 - 2 = |x|\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\{2\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\{2, -1\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\{-2, 1\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-083",
+    "question": "مجموعة الحل للمتباينة \\(|7 - x| > 5\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\((-12, -2) \\cup (0, \\infty)\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\((-\\infty, 0) \\cup (12, \\infty)\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\((-\\infty, -12) \\cup (-2, \\infty)\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\((-\\infty, 2) \\cup (12, \\infty)\\)",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-084",
+    "question": "مجموعة الحل للمتباينة \\(\\frac{(x+5)(x-2)}{x+3} > 0\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\((-\\infty, -3) \\cup (2, \\infty)\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\((-\\infty, -5) \\cup (-3, \\infty)\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\((-\\infty, -5) \\cup (-3, 2)\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\((-5, -3) \\cup (2, \\infty)\\)",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-085",
+    "question": "إذا كان \\(z = 2xw + 2yw + 2yx\\) فإن \\(y\\) تساوي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\frac{z - 2xw}{2w + 2x}\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\(\\frac{z - xw}{2xw}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\frac{z - 2xw}{2w - 2x}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(\\frac{z - xw}{w - x}\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-086",
+    "question": "\\(\\frac{-1}{x-1} + \\frac{2}{x-2} =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\frac{3x-4}{(x-1)(x-2)}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\frac{x-4}{(x-1)(x-2)}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\frac{x}{(x-1)(x-2)}\\)",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-087",
+    "question": "\\(2x^3 - 5x^2 - 28x + 15 =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\((2x-1)(x-3)(x-5)\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\((2x^2-3)(x-5)\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\((2x-1)(x-5)(x+3)\\)",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "\\(x(2x-1)(x-5)(x+3)\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-088",
+    "question": "\\(\\frac{5^{2x+1}}{5^{1-2x}} =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "1",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(5^{4x}\\)",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "\\(5^{4x-2}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "25",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-089",
+    "question": "مجموعة الحل للمعادلة \\(7^{x^2+20} = 7^{9x}\\) هي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\{4, 5\\}\\)",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "\\(\\{-4, -5\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\{0, 20\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-090",
+    "question": "\\(\\frac{2}{3} - (\\frac{3}{4} - \\frac{1}{2}) =\\)",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(\\frac{5}{24}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\frac{-7}{12}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(\\frac{5}{12}\\)",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-091",
+    "question": "مجال الدالة \\(f(x) = \\frac{1}{\\sqrt{x-1}}\\) هو:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\((-\\infty, 1)\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(\\mathbb{R} \\setminus \\{1\\}\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\([1, \\infty)\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-092",
+    "question": "إذا كان \\(f(x) = x^2 - 1\\) فإن \\(f(x-1)\\) تساوي:",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(x^2 + 2x - 1\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(x^2 - 2x\\)",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "\\(x^2 - 2x - 1\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(x^2 - 2\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-093",
+    "question": "جرى تخفيض الأسعار خلال التنزيلات بمقدار 20%. إذا كان ثمن غسالة قبل التنزيلات 120 دك، فإن سعرها في التنزيلات هو:",
+    "options": [
+      {
+        "key": 1,
+        "text": "94 دك",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "144 دك",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "96 دك",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "100 دك",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-094",
+    "question": "ارتفعت ضربات قلب مريض خلال عملية جراحية بمقدار 25%. فجرى إعطاؤه دواءً خفّض من ضربات قلبه بنسبة 20% لتصبح 60 ضربة بالدقيقة. عدد ضربات القلب قبل العملية كان:",
+    "options": [
+      {
+        "key": 1,
+        "text": "58 ضربة بالدقيقة",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "72 ضربة بالدقيقة",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "64 ضربة بالدقيقة",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-095",
+    "question": "إذا كانت 5 أرانب تستهلك 70 Kg من الطعام كل أسبوع فما كمية الطعام التي تستهلكها 8 أرانب في 3 أيام؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "72 Kg",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "48 Kg",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "24 Kg",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-096",
+    "question": "إذا كان 6 عمّال ينهون عملاً ما في 8 أيام، فكم عدد العمّال الذين نحتاجهم لإنهاء نفس العمل في 4 أيام؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "12",
+        "answer": true
+      },
+      {
+        "key": 2,
+        "text": "9",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "3",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-097",
+    "question": "يستطيع أحمد إنهاء عمل ما في 3 ساعات، بينما يحتاج منصور إلى 9 ساعات لإنهاء نفس العمل. كم من الوقت نحتاج لإنهاء هذا العمل إذا عمل عليه أحمد ومنصور معاً؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "2 hours",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "12 hours",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "6 hours",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": true
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-098",
+    "question": "أجرة المبيت بغرفة في فندق هي \\(x\\) دك بالليلة، يضاف إليها 8% ضريبة. كما يدفع كل نزيل 5 دك إضافية غير خاضعة للضريبة خلال إقامته (بصرف النظر عن عدد أيام الإقامة). كم يدفع نزيل الفندق إذا مكث \\(m\\) ليلة؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(1.08(mx + 5)\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\((x + 0.08m) + 5\\)",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "\\(1.08(mx) + 5\\)",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-099",
+    "question": "مزرعة كان فيها 50 بقرة في بداية 2018، ويتوقع أن يتضاعف عدد الأبقار كل 6 سنوات. أي من التالي يمثل عدد الأبقار المتوقع \\(C\\) بعد \\(m\\) سنوات من 2018؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "\\(C = 50(2)^{6m}\\)",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "\\(C = 50(2)^{\\frac{m}{6}}\\)",
+        "answer": true
+      },
+      {
+        "key": 3,
+        "text": "\\(C = 50 + 6m\\)",
+        "answer": false
+      },
+      {
+        "key": 4,
+        "text": "\\(C = 6 + 50m\\)",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  },
+  {
+    "id": "ma-100",
+    "question": "تكلفة إنتاج \\(m\\) قطعة في مصنع (بالدينار الكويتي) هي \\(C = 7m + 350\\). يبيع المصنع القطعة الواحدة بقيمة 12 دك. ما هو العدد الأدنى من القطع التي ينبغي على المصنع بيعها حتى يحقق ربحاً؟",
+    "options": [
+      {
+        "key": 1,
+        "text": "84",
+        "answer": false
+      },
+      {
+        "key": 2,
+        "text": "70",
+        "answer": false
+      },
+      {
+        "key": 3,
+        "text": "71",
+        "answer": true
+      },
+      {
+        "key": 4,
+        "text": "ليس أياً مما سبق",
+        "answer": false
+      }
+    ],
+    "testType": "MathArabic",
+    "section": "Mathematics",
+    "language": "Arabic"
+  }
+]
