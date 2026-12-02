@@ -39,21 +39,68 @@ const asDrawn = (text) => {
 
 const count = (text, pattern) => (text.match(pattern) || []).length;
 
+/** The index just past the {…} group that starts at `i`, or -1 if it is not closed. */
+const afterGroup = (text, i) => {
+  if (text[i] !== '{') return -1;
+  let depth = 0;
+  for (let j = i; j < text.length; j += 1) {
+    if (text[j] === '{') depth += 1;
+    else if (text[j] === '}') {
+      depth -= 1;
+      if (depth === 0) return j + 1;
+    }
+  }
+  return -1;
+};
+
+/**
+ * Every \frac is followed by its two arguments, counting nested braces.
+ * Matching them with `\{[^}]*\}` instead called a fraction broken as soon as
+ * either argument held a brace of its own, which threw away sound questions
+ * such as \frac{(x^{-1}y^2z^{-3})^4}{(x^4y^{-5}z^6)^3}.
+ */
+const fracsAreComplete = (text) => {
+  const frac = /\\frac\s*/g;
+  let found = frac.exec(text);
+  while (found) {
+    const first = afterGroup(text, found.index + found[0].length);
+    if (first === -1) return false;
+    if (afterGroup(text, first) === -1) return false;
+    found = frac.exec(text);
+  }
+  return true;
+};
+
 const isValidLatexExpression = (text) => {
   if (!text) return true;
   const plain = !/\\[a-zA-Z]+/.test(text) && !/\\\(|\\\)|\\\[|\\\]/.test(text) && !/[∞∪∩∅±≤≥≠≈∈∉⊂⊃√π]/.test(text);
   if (plain) return true;
   if (count(text, /\{/g) !== count(text, /\}/g)) return false;
   if (count(text, /\\\(/g) !== count(text, /\\\)/g)) return false;
-  if (text.includes('\\frac') && count(text, /\\frac\{[^}]*\}\{[^}]*\}/g) !== count(text, /\\frac/g)) return false;
+  if (text.includes('\\frac') && !fracsAreComplete(text)) return false;
   return true;
 };
 
 const PLAIN_ENGLISH =
   /\b(the|is|are|was|were|be|been|have|has|had|do|does|did|will|would|could|should|can|may|might|must|shall|to|of|in|for|on|with|at|by|from|up|about|into|through|during|before|after|above|below|between|among|under|over|side|surface|area|volume|none|previous|longer|shorter|cube|square|circle|triangle)\b/i;
 
-/** English prose inside maths delimiters: it would be set as a run of italic letters. */
-const isMalformedLatex = (text) => Boolean(text) && /\\\(|\\\)|\\\[|\\\]/.test(text) && PLAIN_ENGLISH.test(text);
+/**
+ * English prose INSIDE maths delimiters: it would be set as a run of italic
+ * letters. Only what sits between the delimiters counts. Testing the whole
+ * string condemned every question that puts its wording around its maths,
+ * which is how such a question should be written in the first place:
+ * "The domain of \( f(x) = … \) is:" was thrown away for the word "The".
+ */
+const isMalformedLatex = (text) => {
+  if (!text) return false;
+  const spans = /\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g;
+  let span = spans.exec(text);
+  while (span) {
+    if (PLAIN_ENGLISH.test(span[1] || span[2] || '')) return true;
+    span = spans.exec(text);
+  }
+  return false;
+};
 
 const drawable = (text) => {
   const drawn = asDrawn(text);

@@ -31,8 +31,11 @@ describe('maths questions the website can draw', () => {
     ).toBe(true);
   });
 
-  test('the two the bank holds that cannot be drawn are left out', () => {
-    // English prose wrapped in maths delimiters.
+  test('the two the bank held back were sound all along', () => {
+    // Both of these were called undrawable, and the bank's usable maths
+    // questions were 25 of 27 because of it. Neither is broken: the first
+    // puts its wording around its maths, which is correct, and the second's
+    // fraction simply has braces inside its arguments.
     expect(
       isDrawableMathQuestion(
         question('$$The domain of \\( f(x) = \\\\frac{\\\\sqrt{1-x^2}}{\\\\sqrt{1-x}} \\) is:$$', [
@@ -42,18 +45,17 @@ describe('maths questions the website can draw', () => {
           'R',
         ])
       )
-    ).toBe(false);
-    // A fraction the website's check cannot follow.
+    ).toBe(true);
     expect(
       isDrawableMathQuestion(
-        question('$\\frac{(x^1 y^2 z^{-3})^4}{(x^4 y^{-5} z^6)^3} =$', [
+        question('$\\frac{(x^{-1} y^2 z^{-3})^4}{(x^4 y^{-5} z^6)^3} =$', [
           '$\\frac{y^{23}}{x^{16} z^{30}}$',
           '$1$',
           '$2$',
           '$3$',
         ])
       )
-    ).toBe(false);
+    ).toBe(true);
   });
 
   test('an option that cannot be drawn rules the question out', () => {
@@ -70,5 +72,36 @@ describe('maths questions the website can draw', () => {
   test('something that is not a question', () => {
     expect(isDrawableMathQuestion(null)).toBe(false);
     expect(isDrawableMathQuestion({ question: 'x' })).toBe(false);
+  });
+});
+
+describe('questions the checker used to throw away', () => {
+  const q = (question, ...options) => ({ question, options: options.map((text) => ({ text })) });
+
+  test('wording around the maths is how a question should be written', () => {
+    // Rejected before for the words "The", "of" and "is", although every one
+    // of them sits OUTSIDE the \( … \) — exactly where prose belongs.
+    expect(
+      isDrawableMathQuestion(q('The domain of \\( f(x) = \\frac{\\sqrt{1-x^2}}{\\sqrt{1-x}} \\) is:', '[-1, 1)', '(-1, 1)'))
+    ).toBe(true);
+  });
+
+  test('prose INSIDE the delimiters is still refused', () => {
+    expect(isDrawableMathQuestion(q('\\(The area of the square is\\)', '4'))).toBe(false);
+    expect(isDrawableMathQuestion(q('Area?', '\\(the volume of the cube\\)'))).toBe(false);
+  });
+
+  test('a fraction whose arguments hold braces of their own is sound', () => {
+    // \frac{(x^{-1}y^2z^{-3})^4}{(x^4y^{-5}z^6)^3}: the old check wanted
+    // \frac{…}{…} with no inner brace, so this looked broken.
+    expect(
+      isDrawableMathQuestion(q('$\\frac{(x^{-1} y^2 z^{-3})^4}{(x^4 y^{-5} z^6)^3} =$', '$\\frac{y^{23}}{x^{16} z^{30}}$'))
+    ).toBe(true);
+    expect(isDrawableMathQuestion(q('\\( \\frac{a}{b} \\)', '1'))).toBe(true);
+  });
+
+  test('a fraction that really is missing an argument is still refused', () => {
+    expect(isDrawableMathQuestion(q('\\( \\frac{a} \\)', '1'))).toBe(false);
+    expect(isDrawableMathQuestion(q('\\( \\frac{a}{b \\)', '1'))).toBe(false);
   });
 });
